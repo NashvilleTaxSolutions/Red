@@ -1,0 +1,3799 @@
+{
+  "categories": [
+    {
+      "category": "humanoids",
+      "loads": [
+        {
+          "name": "Knight - Patch runtime",
+          "filename": "animatedKnightInPlateArmour.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/characters/patch-knight/animatedKnightInPlateArmour.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 1,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 59281,
+          "boneCount": 22,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "4096x4096"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 4
+            },
+            {
+              "name": "Walk",
+              "duration": 2.708
+            },
+            {
+              "name": "Walk_Root",
+              "duration": 2.708
+            },
+            {
+              "name": "Run",
+              "duration": 1.667
+            },
+            {
+              "name": "Run_Root",
+              "duration": 1.667
+            },
+            {
+              "name": "Attack",
+              "duration": 4.583
+            },
+            {
+              "name": "Hit",
+              "duration": 4.625
+            },
+            {
+              "name": "Jump",
+              "duration": 4.917
+            },
+            {
+              "name": "Kick",
+              "duration": 4.417
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 4,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 2.708,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk_Root",
+              "duration": 2.708,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run",
+              "duration": 1.667,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run_Root",
+              "duration": 1.667,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Attack",
+              "duration": 4.583,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Hit",
+              "duration": 4.625,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Jump",
+              "duration": 4.917,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Kick",
+              "duration": 4.417,
+              "channels": 66,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "pelvis",
+                "spine1",
+                "spine2",
+                "chest",
+                "clavicle_L",
+                "upperarm_L",
+                "forearm_L",
+                "hand_L",
+                "clavicle_R",
+                "upperarm_R",
+                "forearm_R",
+                "hand_R",
+                "neck",
+                "head",
+                "thigh_L",
+                "shin_L",
+                "foot_L",
+                "toe_L",
+                "thigh_R",
+                "shin_R",
+                "foot_R",
+                "toe_R"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.766,
+              1.853,
+              0.465
+            ],
+            [
+              0.766,
+              1.853,
+              0.465
+            ],
+            [
+              0.766,
+              1.853,
+              0.465
+            ]
+          ]
+        },
+        {
+          "name": "Knight preview - in armor",
+          "filename": "knight-in-armor.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/characters/preview/knight-in-armor.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 51,
+          "skinnedMeshes": 4,
+          "materials": 4,
+          "textureCount": 3,
+          "triangleCount": 49352,
+          "boneCount": 71,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "1024x860",
+            "1024x1024"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              4.069,
+              5.333,
+              1.502
+            ],
+            [
+              4.069,
+              5.333,
+              1.502
+            ],
+            [
+              4.069,
+              5.333,
+              1.502
+            ]
+          ]
+        },
+        {
+          "name": "Knight preview - Nordic",
+          "filename": "nordic-knight.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/characters/preview/nordic-knight.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 10,
+          "skinnedMeshes": 10,
+          "materials": 10,
+          "textureCount": 21,
+          "triangleCount": 20628,
+          "boneCount": 40,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "256x256"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.851,
+              2.104,
+              0.484
+            ],
+            [
+              0.851,
+              2.104,
+              0.484
+            ],
+            [
+              0.851,
+              2.104,
+              0.484
+            ]
+          ]
+        },
+        {
+          "name": "Knight preview - Nordic V2",
+          "filename": "nordic-knight-v2.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/characters/preview/nordic-knight-v2.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 244,
+          "skinnedMeshes": 2,
+          "materials": 12,
+          "textureCount": 24,
+          "triangleCount": 50456,
+          "boneCount": 24,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "256x256"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1.111,
+              2.035,
+              0.667
+            ],
+            [
+              1.111,
+              2.035,
+              0.667
+            ],
+            [
+              1.111,
+              2.035,
+              0.667
+            ]
+          ]
+        },
+        {
+          "name": "Elf Mage - rigged runtime",
+          "filename": "elf-rigged.glb",
+          "path": "RED-restore/RED-main/RED/elf-rigged.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 1,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 79999,
+          "boneCount": 23,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.821,
+              1.72,
+              0.315
+            ],
+            [
+              0.821,
+              1.72,
+              0.315
+            ],
+            [
+              0.821,
+              1.72,
+              0.315
+            ]
+          ]
+        },
+        {
+          "name": "Elf - static high-poly",
+          "filename": "elf.glb",
+          "path": "RED-restore/RED-main/RED/elf.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 800000,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "4096x4096"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.82,
+              1.72,
+              0.314
+            ],
+            [
+              0.82,
+              1.72,
+              0.314
+            ],
+            [
+              0.82,
+              1.72,
+              0.314
+            ]
+          ]
+        },
+        {
+          "name": "Dwarf - static source",
+          "filename": "dwarf (1).glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/dwarf%20(1).glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 800000,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "4096x4096"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1.013,
+              1.4,
+              0.474
+            ],
+            [
+              1.013,
+              1.4,
+              0.474
+            ],
+            [
+              1.013,
+              1.4,
+              0.474
+            ]
+          ]
+        },
+        {
+          "name": "Dwarf - Grab3D rigged",
+          "filename": "dwarf-rigged.glb",
+          "path": "source-assets/third-party/grab3d/dwarf/dwarf-rigged.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 1,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 300000,
+          "boneCount": 24,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": "walk",
+          "clips": [
+            {
+              "name": "run",
+              "duration": 0.625
+            },
+            {
+              "name": "walk",
+              "duration": 1
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "run",
+              "duration": 0.625,
+              "channels": 72,
+              "changedBones": 22,
+              "changedBoneNames": [
+                "Hips",
+                "LeftUpLeg",
+                "LeftLeg",
+                "LeftFoot",
+                "LeftToeBase",
+                "RightUpLeg",
+                "RightLeg",
+                "RightFoot",
+                "RightToeBase",
+                "Spine02",
+                "Spine01",
+                "Spine",
+                "LeftShoulder",
+                "LeftArm",
+                "LeftForeArm",
+                "LeftHand",
+                "neck",
+                "Head",
+                "RightShoulder",
+                "RightArm",
+                "RightForeArm",
+                "RightHand"
+              ],
+              "playable": true
+            },
+            {
+              "name": "walk",
+              "duration": 1,
+              "channels": 72,
+              "changedBones": 23,
+              "changedBoneNames": [
+                "Hips",
+                "LeftUpLeg",
+                "LeftLeg",
+                "LeftFoot",
+                "LeftToeBase",
+                "RightUpLeg",
+                "RightLeg",
+                "RightFoot",
+                "RightToeBase",
+                "Spine02",
+                "Spine01",
+                "Spine",
+                "LeftShoulder",
+                "LeftArm",
+                "LeftForeArm",
+                "LeftHand",
+                "neck",
+                "Head",
+                "head_end",
+                "RightShoulder",
+                "RightArm",
+                "RightForeArm",
+                "RightHand"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.728,
+              1.402,
+              0.836
+            ],
+            [
+              0.728,
+              1.402,
+              0.836
+            ],
+            [
+              0.728,
+              1.402,
+              0.836
+            ]
+          ]
+        },
+        {
+          "name": "Paladin - vinish.dev",
+          "filename": "paladin.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/paladin.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 13,
+          "skinnedMeshes": 13,
+          "materials": 13,
+          "textureCount": 12,
+          "triangleCount": 29108,
+          "boneCount": 17,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "256x256",
+            "1024x512"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 4
+            },
+            {
+              "name": "Walk",
+              "duration": 1.1
+            },
+            {
+              "name": "Run",
+              "duration": 0.7
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 4,
+              "channels": 12,
+              "changedBones": 11,
+              "changedBoneNames": [
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck",
+                "Head",
+                "UpperArm_L",
+                "LowerArm_L",
+                "UpperArm_R",
+                "LowerArm_R",
+                "UpperLeg_L",
+                "UpperLeg_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 1.1,
+              "channels": 16,
+              "changedBones": 15,
+              "changedBoneNames": [
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck",
+                "Head",
+                "UpperArm_L",
+                "LowerArm_L",
+                "UpperArm_R",
+                "LowerArm_R",
+                "UpperLeg_L",
+                "LowerLeg_L",
+                "Foot_L",
+                "UpperLeg_R",
+                "LowerLeg_R",
+                "Foot_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run",
+              "duration": 0.7,
+              "channels": 16,
+              "changedBones": 15,
+              "changedBoneNames": [
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck",
+                "Head",
+                "UpperArm_L",
+                "LowerArm_L",
+                "UpperArm_R",
+                "LowerArm_R",
+                "UpperLeg_L",
+                "LowerLeg_L",
+                "Foot_L",
+                "UpperLeg_R",
+                "LowerLeg_R",
+                "Foot_R"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.714,
+              1.851,
+              0.743
+            ],
+            [
+              0.714,
+              1.851,
+              0.743
+            ],
+            [
+              0.714,
+              1.851,
+              0.743
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "category": "companions",
+      "loads": [
+        {
+          "name": "Direwolf - runtime rigged",
+          "filename": "rigged-wolf.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/monsters/bosses/ancient-wolf/rigged-wolf.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 4,
+          "skinnedMeshes": 4,
+          "materials": 4,
+          "textureCount": 2,
+          "triangleCount": 2576,
+          "boneCount": 43,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "2048x1024",
+            "256x256"
+          ],
+          "reviewPose": "Wolf_Idle_",
+          "clips": [
+            {
+              "name": "Wolf_creep_cycle",
+              "duration": 1.333
+            },
+            {
+              "name": "Wolf_Idle_",
+              "duration": 33
+            },
+            {
+              "name": "Wolf_Run_Cycle_",
+              "duration": 0.6
+            },
+            {
+              "name": "Wolf_seat_",
+              "duration": 0.333
+            },
+            {
+              "name": "Wolf_Walk_cycle_",
+              "duration": 1.333
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Wolf_creep_cycle",
+              "duration": 1.333,
+              "channels": 129,
+              "changedBones": 27,
+              "changedBoneNames": [
+                "Becken",
+                "Bauch",
+                "Bauch001",
+                "Brust",
+                "Hals",
+                "Kopf002",
+                "Kopf",
+                "Bauch003",
+                "Schalterplatte_L",
+                "Oberarm_L",
+                "Unterarm_L",
+                "Vorderpfote_L",
+                "Schalterplatte_R",
+                "Oberarm_R",
+                "Unterarm_R",
+                "Vorderpfote_R",
+                "Schwanz",
+                "Schwanz001",
+                "Schwanz003",
+                "Oberschenkel_L",
+                "Unterschenkel_L",
+                "Pfote1_L",
+                "Pfote2_L",
+                "Oberschenkel_R",
+                "Unterschenkel_R",
+                "Pfote1_R",
+                "Pfote2_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Wolf_Idle_",
+              "duration": 33,
+              "channels": 129,
+              "changedBones": 7,
+              "changedBoneNames": [
+                "Kopf002",
+                "Schwanz",
+                "Schwanz001",
+                "Schwanz002",
+                "Schwanz003",
+                "Pfote2_L",
+                "Pfote2_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Wolf_Run_Cycle_",
+              "duration": 0.6,
+              "channels": 129,
+              "changedBones": 26,
+              "changedBoneNames": [
+                "Becken",
+                "Bauch",
+                "Bauch001",
+                "Brust",
+                "Hals",
+                "Kopf002",
+                "Kopf",
+                "Schalterplatte_L",
+                "Oberarm_L",
+                "Unterarm_L",
+                "Vorderpfote_L",
+                "Schalterplatte_R",
+                "Oberarm_R",
+                "Unterarm_R",
+                "Vorderpfote_R",
+                "Schwanz",
+                "Schwanz001",
+                "Schwanz002",
+                "Oberschenkel_L",
+                "Unterschenkel_L",
+                "Pfote1_L",
+                "Pfote2_L",
+                "Oberschenkel_R",
+                "Unterschenkel_R",
+                "Pfote1_R",
+                "Pfote2_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Wolf_seat_",
+              "duration": 0.333,
+              "channels": 129,
+              "changedBones": 26,
+              "changedBoneNames": [
+                "Becken",
+                "Bauch",
+                "Bauch001",
+                "Brust",
+                "Hals",
+                "Kopf002",
+                "Kopf",
+                "Schalterplatte_L",
+                "Oberarm_L",
+                "Unterarm_L",
+                "Vorderpfote_L",
+                "Schalterplatte_R",
+                "Oberarm_R",
+                "Unterarm_R",
+                "Vorderpfote_R",
+                "Schwanz",
+                "Schwanz001",
+                "Schwanz002",
+                "Oberschenkel_L",
+                "Unterschenkel_L",
+                "Pfote1_L",
+                "Pfote2_L",
+                "Oberschenkel_R",
+                "Unterschenkel_R",
+                "Pfote1_R",
+                "Pfote2_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Wolf_Walk_cycle_",
+              "duration": 1.333,
+              "channels": 129,
+              "changedBones": 24,
+              "changedBoneNames": [
+                "Becken",
+                "Brust",
+                "Kopf002",
+                "Kopf",
+                "Schalterplatte_L",
+                "Oberarm_L",
+                "Unterarm_L",
+                "Vorderpfote_L",
+                "Schalterplatte_R",
+                "Oberarm_R",
+                "Unterarm_R",
+                "Vorderpfote_R",
+                "Schwanz",
+                "Schwanz001",
+                "Schwanz002",
+                "Schwanz003",
+                "Oberschenkel_L",
+                "Unterschenkel_L",
+                "Pfote1_L",
+                "Pfote2_L",
+                "Oberschenkel_R",
+                "Unterschenkel_R",
+                "Pfote1_R",
+                "Pfote2_R"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.203,
+              0.581,
+              0.87
+            ],
+            [
+              0.203,
+              0.581,
+              0.87
+            ],
+            [
+              0.203,
+              0.581,
+              0.87
+            ]
+          ]
+        },
+        {
+          "name": "Direwolf - static reference",
+          "filename": "marsh-direwolf.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/monsters/bosses/ancient-wolf/marsh-direwolf.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 1,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 39798,
+          "boneCount": 31,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "1024x1024"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.858,
+              0.809,
+              0.612
+            ],
+            [
+              0.858,
+              0.809,
+              0.612
+            ],
+            [
+              0.858,
+              0.809,
+              0.612
+            ]
+          ]
+        },
+        {
+          "name": "Lynx - vinish.dev",
+          "filename": "lynx.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/lynx.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 5,
+          "skinnedMeshes": 5,
+          "materials": 5,
+          "textureCount": 5,
+          "triangleCount": 68924,
+          "boneCount": 29,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "512x512",
+            "256x256"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 3
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7
+            },
+            {
+              "name": "Run",
+              "duration": 0.5
+            },
+            {
+              "name": "Sit",
+              "duration": 3
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 3,
+              "channels": 27,
+              "changedBones": 8,
+              "changedBoneNames": [
+                "Root",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Tail2",
+                "Tail3"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2,
+              "channels": 29,
+              "changedBones": 24,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7,
+              "channels": 29,
+              "changedBones": 25,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run",
+              "duration": 0.5,
+              "channels": 29,
+              "changedBones": 26,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Sit",
+              "duration": 3,
+              "channels": 29,
+              "changedBones": 26,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5,
+              "channels": 28,
+              "changedBones": 6,
+              "changedBoneNames": [
+                "Root",
+                "Front_Lower_L",
+                "Front_Lower_R",
+                "Tail1",
+                "Tail2",
+                "Tail3"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.389,
+              0.759,
+              1.172
+            ],
+            [
+              0.389,
+              0.759,
+              1.172
+            ],
+            [
+              0.389,
+              0.759,
+              1.172
+            ]
+          ]
+        },
+        {
+          "name": "Black Leopard - vinish.dev",
+          "filename": "black-leopard.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/black-leopard.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 5,
+          "skinnedMeshes": 5,
+          "materials": 5,
+          "textureCount": 5,
+          "triangleCount": 61767,
+          "boneCount": 32,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "512x512",
+            "256x256"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 3
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7
+            },
+            {
+              "name": "Run",
+              "duration": 0.5
+            },
+            {
+              "name": "Sit",
+              "duration": 3
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 3,
+              "channels": 30,
+              "changedBones": 11,
+              "changedBoneNames": [
+                "Root",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2,
+              "channels": 32,
+              "changedBones": 27,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7,
+              "channels": 32,
+              "changedBones": 28,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run",
+              "duration": 0.5,
+              "channels": 32,
+              "changedBones": 29,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Sit",
+              "duration": 3,
+              "channels": 32,
+              "changedBones": 29,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5,
+              "channels": 31,
+              "changedBones": 9,
+              "changedBoneNames": [
+                "Root",
+                "Front_Lower_L",
+                "Front_Lower_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.457,
+              0.731,
+              1.84
+            ],
+            [
+              0.457,
+              0.731,
+              1.84
+            ],
+            [
+              0.457,
+              0.731,
+              1.84
+            ]
+          ]
+        },
+        {
+          "name": "Phoenix - rigged source",
+          "filename": "phoenix.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/phoenix.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 8,
+          "skinnedMeshes": 8,
+          "materials": 8,
+          "textureCount": 7,
+          "triangleCount": 58999,
+          "boneCount": 52,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "512x512",
+            "256x256"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 3.2
+            },
+            {
+              "name": "Walk",
+              "duration": 1.1
+            },
+            {
+              "name": "Peck",
+              "duration": 1.8
+            },
+            {
+              "name": "Call",
+              "duration": 1.6
+            },
+            {
+              "name": "Fly",
+              "duration": 1.05
+            },
+            {
+              "name": "Glide",
+              "duration": 3
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 3.2,
+              "channels": 50,
+              "changedBones": 45,
+              "changedBoneNames": [
+                "Root",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim1_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Sec1_L",
+                "Sec2_L",
+                "Sec3_L",
+                "Sec4_L",
+                "Sec5_L",
+                "Ter1_L",
+                "Ter2_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim1_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Sec1_R",
+                "Sec2_R",
+                "Sec3_R",
+                "Sec4_R",
+                "Sec5_R",
+                "Ter1_R",
+                "Ter2_R",
+                "Tail_L2",
+                "Tail_L3",
+                "Tail_R2",
+                "Tail_R3",
+                "Thigh_L",
+                "Shin_L",
+                "Tarsus_L",
+                "Thigh_R",
+                "Shin_R",
+                "Tarsus_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 1.1,
+              "channels": 51,
+              "changedBones": 45,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim1_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Sec1_L",
+                "Sec2_L",
+                "Sec3_L",
+                "Sec4_L",
+                "Sec5_L",
+                "Ter1_L",
+                "Ter2_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim1_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Sec1_R",
+                "Sec2_R",
+                "Sec3_R",
+                "Sec4_R",
+                "Sec5_R",
+                "Ter1_R",
+                "Ter2_R",
+                "Tail",
+                "Tail_L3",
+                "Tail_R3",
+                "Thigh_L",
+                "Tarsus_L",
+                "Toes_L",
+                "Thigh_R",
+                "Shin_R",
+                "Tarsus_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Peck",
+              "duration": 1.8,
+              "channels": 51,
+              "changedBones": 46,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim1_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Sec1_L",
+                "Sec2_L",
+                "Sec3_L",
+                "Sec4_L",
+                "Sec5_L",
+                "Ter1_L",
+                "Ter2_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim1_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Sec1_R",
+                "Sec2_R",
+                "Sec3_R",
+                "Sec4_R",
+                "Sec5_R",
+                "Ter1_R",
+                "Ter2_R",
+                "Tail",
+                "Tail_L2",
+                "Tail_L3",
+                "Tail_R2",
+                "Tail_R3",
+                "Thigh_L",
+                "Shin_L",
+                "Tarsus_L",
+                "Thigh_R",
+                "Shin_R",
+                "Tarsus_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Call",
+              "duration": 1.6,
+              "channels": 51,
+              "changedBones": 47,
+              "changedBoneNames": [
+                "Hips",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Jaw",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim1_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Sec1_L",
+                "Sec2_L",
+                "Sec3_L",
+                "Sec4_L",
+                "Sec5_L",
+                "Ter1_L",
+                "Ter2_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim1_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Sec1_R",
+                "Sec2_R",
+                "Sec3_R",
+                "Sec4_R",
+                "Sec5_R",
+                "Ter1_R",
+                "Ter2_R",
+                "Tail",
+                "Tail_L1",
+                "Tail_L2",
+                "Tail_L3",
+                "Tail_R1",
+                "Tail_R2",
+                "Tail_R3",
+                "Thigh_L",
+                "Shin_L",
+                "Thigh_R",
+                "Shin_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Fly",
+              "duration": 1.05,
+              "channels": 51,
+              "changedBones": 34,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Tail_L1",
+                "Tail_L2",
+                "Tail_L3",
+                "Tail_R1",
+                "Tail_R2",
+                "Tail_R3",
+                "Thigh_L",
+                "Shin_L",
+                "Tarsus_L",
+                "Toes_L",
+                "Thigh_R",
+                "Shin_R",
+                "Tarsus_R",
+                "Toes_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Glide",
+              "duration": 3,
+              "channels": 50,
+              "changedBones": 50,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Prim1_L",
+                "Prim2_L",
+                "Prim3_L",
+                "Prim4_L",
+                "Prim5_L",
+                "Sec1_L",
+                "Sec2_L",
+                "Sec3_L",
+                "Sec4_L",
+                "Sec5_L",
+                "Ter1_L",
+                "Ter2_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Prim1_R",
+                "Prim2_R",
+                "Prim3_R",
+                "Prim4_R",
+                "Prim5_R",
+                "Sec1_R",
+                "Sec2_R",
+                "Sec3_R",
+                "Sec4_R",
+                "Sec5_R",
+                "Ter1_R",
+                "Ter2_R",
+                "Tail",
+                "Tail_L1",
+                "Tail_L2",
+                "Tail_L3",
+                "Tail_R1",
+                "Tail_R2",
+                "Tail_R3",
+                "Thigh_L",
+                "Shin_L",
+                "Tarsus_L",
+                "Toes_L",
+                "Thigh_R",
+                "Shin_R",
+                "Tarsus_R",
+                "Toes_R"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              0.562,
+              1.241,
+              2.184
+            ],
+            [
+              0.562,
+              1.241,
+              2.184
+            ],
+            [
+              0.562,
+              1.241,
+              2.184
+            ]
+          ]
+        },
+        {
+          "name": "Phoenix - static boss original",
+          "filename": "phoenix.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/monsters/bosses/eternal-phoenix/phoenix.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 800000,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "4096x4096"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              2.499,
+              2.472,
+              1.685
+            ],
+            [
+              2.499,
+              2.472,
+              1.685
+            ],
+            [
+              2.499,
+              2.472,
+              1.685
+            ]
+          ]
+        },
+        {
+          "name": "Phoenix - static optimized boss",
+          "filename": "phoenix-optimized-100k.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/monsters/bosses/eternal-phoenix/phoenix-optimized-100k.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 99996,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x1024"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              2.499,
+              2.471,
+              1.684
+            ],
+            [
+              2.499,
+              2.471,
+              1.684
+            ],
+            [
+              2.499,
+              2.471,
+              1.684
+            ]
+          ]
+        },
+        {
+          "name": "Griffin - vinish.dev",
+          "filename": "griffin.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/griffin.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 6,
+          "skinnedMeshes": 6,
+          "materials": 6,
+          "textureCount": 7,
+          "triangleCount": 79867,
+          "boneCount": 38,
+          "boneNames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "textureDimensions": [
+            "512x512",
+            "256x256"
+          ],
+          "reviewPose": "Idle",
+          "clips": [
+            {
+              "name": "Idle",
+              "duration": 3
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7
+            },
+            {
+              "name": "Run",
+              "duration": 0.5
+            },
+            {
+              "name": "Sit",
+              "duration": 3
+            },
+            {
+              "name": "Flap",
+              "duration": 1
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5
+            }
+          ],
+          "clipTests": [
+            {
+              "name": "Idle",
+              "duration": 3,
+              "channels": 36,
+              "changedBones": 17,
+              "changedBoneNames": [
+                "Root",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Walk",
+              "duration": 1.2,
+              "channels": 38,
+              "changedBones": 33,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Trot",
+              "duration": 0.7,
+              "channels": 38,
+              "changedBones": 34,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Run",
+              "duration": 0.5,
+              "channels": 38,
+              "changedBones": 34,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Paw_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Sit",
+              "duration": 3,
+              "channels": 38,
+              "changedBones": 35,
+              "changedBoneNames": [
+                "Root",
+                "Hips",
+                "Spine",
+                "Chest",
+                "Neck1",
+                "Neck2",
+                "Head",
+                "Ear_L",
+                "Ear_R",
+                "Front_Upper_L",
+                "Front_Lower_L",
+                "Front_Pastern_L",
+                "Front_Upper_R",
+                "Front_Lower_R",
+                "Front_Pastern_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6",
+                "Hind_Upper_L",
+                "Hind_Lower_L",
+                "Hind_Pastern_L",
+                "Hind_Paw_L",
+                "Hind_Upper_R",
+                "Hind_Lower_R",
+                "Hind_Pastern_R",
+                "Hind_Paw_R"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Flap",
+              "duration": 1,
+              "channels": 36,
+              "changedBones": 12,
+              "changedBoneNames": [
+                "Head",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6"
+              ],
+              "playable": true
+            },
+            {
+              "name": "Roar",
+              "duration": 1.5,
+              "channels": 37,
+              "changedBones": 15,
+              "changedBoneNames": [
+                "Root",
+                "Front_Lower_L",
+                "Front_Lower_R",
+                "Wing_Arm_L",
+                "Wing_Fore_L",
+                "Wing_Hand_L",
+                "Wing_Arm_R",
+                "Wing_Fore_R",
+                "Wing_Hand_R",
+                "Tail1",
+                "Tail2",
+                "Tail3",
+                "Tail4",
+                "Tail5",
+                "Tail6"
+              ],
+              "playable": true
+            }
+          ],
+          "boundsByView": [
+            [
+              3.592,
+              2.595,
+              3.683
+            ],
+            [
+              3.592,
+              2.595,
+              3.683
+            ],
+            [
+              3.592,
+              2.595,
+              3.683
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "category": "swords",
+      "loads": [
+        {
+          "name": "Absolute Shadow Sword",
+          "filename": "absolute-shadow-sword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/absolute-shadow-sword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29714,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.454,
+              1.083,
+              1.1
+            ],
+            [
+              0.454,
+              1.083,
+              1.1
+            ],
+            [
+              0.454,
+              1.083,
+              1.1
+            ]
+          ]
+        },
+        {
+          "name": "Chaos Katana",
+          "filename": "chaos-katana.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/chaos-katana.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29992,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1,
+              0.969,
+              0.197
+            ],
+            [
+              1,
+              0.969,
+              0.197
+            ],
+            [
+              1,
+              0.969,
+              0.197
+            ]
+          ]
+        },
+        {
+          "name": "Colossal Rusted Greatsword",
+          "filename": "colossal-rusted-greatsword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/colossal-rusted-greatsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29966,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1.031,
+              2.182,
+              2.2
+            ],
+            [
+              1.031,
+              2.182,
+              2.2
+            ],
+            [
+              1.031,
+              2.182,
+              2.2
+            ]
+          ]
+        },
+        {
+          "name": "Corrupted Greatsword",
+          "filename": "corrupted-greatsword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/corrupted-greatsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 28730,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.716,
+              1.565,
+              1.6
+            ],
+            [
+              0.716,
+              1.565,
+              1.6
+            ],
+            [
+              0.716,
+              1.565,
+              1.6
+            ]
+          ]
+        },
+        {
+          "name": "Cracked Exile Blade",
+          "filename": "cracked-exile-blade.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/cracked-exile-blade.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29984,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.122,
+              1.3,
+              1.213
+            ],
+            [
+              0.122,
+              1.3,
+              1.213
+            ],
+            [
+              0.122,
+              1.3,
+              1.213
+            ]
+          ]
+        },
+        {
+          "name": "Crimson Shadow Greatsword",
+          "filename": "crimson-shadow-greatsword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/crimson-shadow-greatsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29706,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.708,
+              1.6,
+              1.6
+            ],
+            [
+              0.708,
+              1.6,
+              1.6
+            ],
+            [
+              0.708,
+              1.6,
+              1.6
+            ]
+          ]
+        },
+        {
+          "name": "Cursed Claymore",
+          "filename": "cursed-claymore.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/cursed-claymore.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 4,
+          "triangleCount": 29910,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.766,
+              1.5,
+              0.119
+            ],
+            [
+              0.766,
+              1.5,
+              0.119
+            ],
+            [
+              0.766,
+              1.5,
+              0.119
+            ]
+          ]
+        },
+        {
+          "name": "Death Goddess Blade",
+          "filename": "death-goddess-blade.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/death-goddess-blade.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29892,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.563,
+              0.144,
+              1.6
+            ],
+            [
+              0.563,
+              0.144,
+              1.6
+            ],
+            [
+              0.563,
+              0.144,
+              1.6
+            ]
+          ]
+        },
+        {
+          "name": "Exile Sword",
+          "filename": "exile-sword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/exile-sword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29271,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.485,
+              1.07,
+              1.1
+            ],
+            [
+              0.485,
+              1.07,
+              1.1
+            ],
+            [
+              0.485,
+              1.07,
+              1.1
+            ]
+          ]
+        },
+        {
+          "name": "Moonlight Greatsword",
+          "filename": "moonlight-greatsword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/moonlight-greatsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29990,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1.49,
+              1.6,
+              0.125
+            ],
+            [
+              1.49,
+              1.6,
+              0.125
+            ],
+            [
+              1.49,
+              1.6,
+              0.125
+            ]
+          ]
+        },
+        {
+          "name": "Rusted Estoc",
+          "filename": "rusted-estoc.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/rusted-estoc.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29922,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              1.094,
+              1.1,
+              0.141
+            ],
+            [
+              1.094,
+              1.1,
+              0.141
+            ],
+            [
+              1.094,
+              1.1,
+              0.141
+            ]
+          ]
+        },
+        {
+          "name": "Tomb Lord Sword",
+          "filename": "tomb-lord-sword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/tomb-lord-sword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29908,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.614,
+              1.599,
+              1.6
+            ],
+            [
+              0.614,
+              1.599,
+              1.6
+            ],
+            [
+              0.614,
+              1.599,
+              1.6
+            ]
+          ]
+        },
+        {
+          "name": "Void Shadow Greatsword",
+          "filename": "void-shadow-greatsword.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/void-shadow-greatsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 29578,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.685,
+              1.6,
+              1.591
+            ],
+            [
+              0.685,
+              1.6,
+              1.591
+            ],
+            [
+              0.685,
+              1.6,
+              1.591
+            ]
+          ]
+        },
+        {
+          "name": "Radiant Feather Greatsword",
+          "filename": "anime-greatsword-kit_radiant-feather.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-greatsword-kit.glb",
+          "prefix": "WG_",
+          "loaded": true,
+          "meshes": 35,
+          "skinnedMeshes": 0,
+          "materials": 3,
+          "textureCount": 3,
+          "triangleCount": 5860,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.613,
+              1.658,
+              0.076
+            ],
+            [
+              0.613,
+              1.658,
+              0.076
+            ],
+            [
+              0.613,
+              1.658,
+              0.076
+            ]
+          ]
+        },
+        {
+          "name": "Mech Hub Greatsword",
+          "filename": "anime-greatsword-kit_mech-hub.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-greatsword-kit.glb",
+          "prefix": "GC_",
+          "loaded": true,
+          "meshes": 29,
+          "skinnedMeshes": 0,
+          "materials": 4,
+          "textureCount": 3,
+          "triangleCount": 5986,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.617,
+              1.768,
+              0.072
+            ],
+            [
+              0.617,
+              1.768,
+              0.072
+            ],
+            [
+              0.617,
+              1.768,
+              0.072
+            ]
+          ]
+        },
+        {
+          "name": "Crimson Cleaver Greatsword",
+          "filename": "anime-greatsword-kit_crimson-cleaver.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-greatsword-kit.glb",
+          "prefix": "BR_",
+          "loaded": true,
+          "meshes": 27,
+          "skinnedMeshes": 0,
+          "materials": 3,
+          "textureCount": 3,
+          "triangleCount": 5566,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.5,
+              1.701,
+              0.078
+            ],
+            [
+              0.5,
+              1.701,
+              0.078
+            ],
+            [
+              0.5,
+              1.701,
+              0.078
+            ]
+          ]
+        },
+        {
+          "name": "Crystal Leaf Greatsword",
+          "filename": "anime-greatsword-kit_crystal-leaf.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-greatsword-kit.glb",
+          "prefix": "WB_",
+          "loaded": true,
+          "meshes": 28,
+          "skinnedMeshes": 0,
+          "materials": 3,
+          "textureCount": 3,
+          "triangleCount": 5060,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.555,
+              1.71,
+              0.072
+            ],
+            [
+              0.555,
+              1.71,
+              0.072
+            ],
+            [
+              0.555,
+              1.71,
+              0.072
+            ]
+          ]
+        },
+        {
+          "name": "Broadsword",
+          "filename": "broadsword.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/weapons/medieval-pack-1/broadsword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 5,
+          "skinnedMeshes": 0,
+          "materials": 5,
+          "textureCount": 0,
+          "triangleCount": 34880,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.395,
+              0.05,
+              1.933
+            ],
+            [
+              0.395,
+              0.05,
+              1.933
+            ],
+            [
+              0.395,
+              0.05,
+              1.933
+            ]
+          ]
+        },
+        {
+          "name": "Ornate Sword",
+          "filename": "ornate-sword.glb",
+          "path": "RED-restore/RED-main/RED/public/assets/weapons/medieval-pack-1/ornate-sword.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 6,
+          "skinnedMeshes": 0,
+          "materials": 5,
+          "textureCount": 1,
+          "triangleCount": 22868,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x143"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.316,
+              0.087,
+              2.653
+            ],
+            [
+              0.316,
+              0.087,
+              2.653
+            ],
+            [
+              0.316,
+              0.087,
+              2.653
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "category": "axes",
+      "loads": [
+        {
+          "name": "Amber Crescent Axe",
+          "filename": "anime-axe-kit_amber-crescent.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-axe-kit.glb",
+          "prefix": "AXE_",
+          "loaded": true,
+          "meshes": 37,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 7796,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.613,
+              1.388,
+              0.085
+            ],
+            [
+              0.613,
+              1.388,
+              0.085
+            ],
+            [
+              0.613,
+              1.388,
+              0.085
+            ]
+          ]
+        },
+        {
+          "name": "Halo Wing Axe",
+          "filename": "anime-axe-kit_halo-wing.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-axe-kit.glb",
+          "prefix": "AXH_",
+          "loaded": true,
+          "meshes": 48,
+          "skinnedMeshes": 0,
+          "materials": 2,
+          "textureCount": 3,
+          "triangleCount": 6304,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.72,
+              1.398,
+              0.146
+            ],
+            [
+              0.72,
+              1.398,
+              0.146
+            ],
+            [
+              0.72,
+              1.398,
+              0.146
+            ]
+          ]
+        },
+        {
+          "name": "Machine Hub Axe",
+          "filename": "anime-axe-kit_machine-hub.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-axe-kit.glb",
+          "prefix": "AXM_",
+          "loaded": true,
+          "meshes": 46,
+          "skinnedMeshes": 0,
+          "materials": 3,
+          "textureCount": 3,
+          "triangleCount": 5676,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.58,
+              1.136,
+              0.138
+            ],
+            [
+              0.58,
+              1.136,
+              0.138
+            ],
+            [
+              0.58,
+              1.136,
+              0.138
+            ]
+          ]
+        },
+        {
+          "name": "Dusk Serrated Axe",
+          "filename": "anime-axe-kit_dusk-serrated.fbx",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/anime-axe-kit.glb",
+          "prefix": "AXD_",
+          "loaded": true,
+          "meshes": 52,
+          "skinnedMeshes": 0,
+          "materials": 2,
+          "textureCount": 3,
+          "triangleCount": 5264,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "1024x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.57,
+              1.396,
+              0.114
+            ],
+            [
+              0.57,
+              1.396,
+              0.114
+            ],
+            [
+              0.57,
+              1.396,
+              0.114
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "category": "shields",
+      "loads": [
+        {
+          "name": "Fallen Black Knight Shield",
+          "filename": "fallen-black-knight-shield.glb",
+          "path": "source-assets/noobozkurt-dark-fantasy-weapons/fallen-black-knight-shield.glb",
+          "prefix": null,
+          "loaded": true,
+          "meshes": 1,
+          "skinnedMeshes": 0,
+          "materials": 1,
+          "textureCount": 3,
+          "triangleCount": 28349,
+          "boneCount": 0,
+          "boneNames": [],
+          "textureDimensions": [
+            "2048x2048"
+          ],
+          "reviewPose": null,
+          "clips": [],
+          "clipTests": [],
+          "boundsByView": [
+            [
+              0.721,
+              0.75,
+              0.391
+            ],
+            [
+              0.721,
+              0.75,
+              0.391
+            ],
+            [
+              0.721,
+              0.75,
+              0.391
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "category": "attachments",
+      "loads": [
+        {
+          "filename": "colossal-rusted-greatsword.glb",
+          "sourceBounds": [
+            1.031,
+            2.182,
+            2.2
+          ],
+          "configuredLengthAxis": "z",
+          "configuredGripEnd": "min-z",
+          "configuredRotationX": "-PI/2",
+          "targetHeight": 1.8,
+          "localGripPoint": [
+            0,
+            0,
+            0
+          ],
+          "gripToTipWorldDistance": 1.8,
+          "handBone": "hand_R",
+          "handBoneWorldPosition": [
+            -0.365,
+            0.984,
+            0.034
+          ],
+          "gripWorldPosition": [
+            -0.365,
+            0.765,
+            0.056
+          ],
+          "tipWorldPosition": [
+            -0.364,
+            -1.025,
+            0.24
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Walk_Root",
+            "Run",
+            "Run_Root",
+            "Attack",
+            "Hit",
+            "Jump",
+            "Kick"
+          ],
+          "renderedBounds": [
+            1.654,
+            2.974,
+            2.11
+          ]
+        },
+        {
+          "filename": "absolute-shadow-sword.glb",
+          "sourceBounds": [
+            0.454,
+            1.083,
+            1.1
+          ],
+          "configuredLengthAxis": "z",
+          "configuredGripEnd": "min-z",
+          "configuredRotationX": "-PI/2",
+          "targetHeight": 1.12,
+          "localGripPoint": [
+            0,
+            0,
+            0
+          ],
+          "gripToTipWorldDistance": 1.12,
+          "handBone": "hand_R",
+          "handBoneWorldPosition": [
+            -0.365,
+            0.984,
+            0.034
+          ],
+          "gripWorldPosition": [
+            -0.365,
+            0.805,
+            0.052
+          ],
+          "tipWorldPosition": [
+            -0.365,
+            -0.309,
+            0.167
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Walk_Root",
+            "Run",
+            "Run_Root",
+            "Attack",
+            "Hit",
+            "Jump",
+            "Kick"
+          ],
+          "renderedBounds": [
+            1.386,
+            2.219,
+            1.29
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "browserErrors": []
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "dwarf",
+ "triangles": 800000,
+ "texture_px": 4096,
+ "triangles_light": 399999,
+ "texture_px_light": 1024,
+ "files": {
+  "glb": {
+   "name": "dwarf.glb",
+   "bytes": 28933676
+  },
+  "blend": {
+   "name": "dwarf.blend",
+   "bytes": 35149331
+  },
+  "fbx": {
+   "name": "dwarf.fbx",
+   "bytes": 50505852
+  },
+  "obj": {
+   "name": "dwarf-obj.zip",
+   "bytes": 22116862
+  },
+  "usdz": {
+   "name": "dwarf.usdz",
+   "bytes": 45274209
+  },
+  "glb_light": {
+   "name": "dwarf-light.glb",
+   "bytes": 12689628
+  },
+  "fbx_light": {
+   "name": "dwarf-light.fbx",
+   "bytes": 24966828
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "1.013 x 0.474 x 1.400",
+  "triangles": 800000,
+  "variant": "download",
+  "generator": "Created by grab3d",
+  "created": "2026-10-29"
+ },
+ "origin": {
+  "method": "ai-assisted",
+  "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+  "ai_content": true
+ }
+}
