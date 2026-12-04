@@ -38,10 +38,13 @@ export class ElfMageRig implements CharacterRig {
   private jumpBlend = 0;
   private dodgeBlend = 0;
   private castBlend = 0;
+  private castElapsed = 0;
+  private castRecoveryRemaining = 0;
   private attackBlend = 0;
   private attackProgress = 1;
   private attackSequence = 0;
   private previousAttacking = false;
+  private previousCasting = false;
   private hitBlend = 0;
   private blockBlend = 0;
   private disposed = false;
@@ -106,6 +109,26 @@ export class ElfMageRig implements CharacterRig {
     this.jumpBlend = THREE.MathUtils.damp(this.jumpBlend, jumping ? 1 : 0, 12, delta);
     this.dodgeBlend = THREE.MathUtils.damp(this.dodgeBlend, dodging ? 1 : 0, 18, delta);
     this.castBlend = THREE.MathUtils.damp(this.castBlend, casting ? 1 : 0, 15, delta);
+    if (casting && !this.previousCasting) {
+      this.castElapsed = 0;
+      this.castRecoveryRemaining = 0;
+    }
+    if (casting) {
+      this.castElapsed = Math.min(0.58, this.castElapsed + delta);
+    } else if (this.previousCasting) {
+      this.castRecoveryRemaining = 0.18;
+    } else {
+      this.castRecoveryRemaining = Math.max(0, this.castRecoveryRemaining - delta);
+    }
+    const castProgress = THREE.MathUtils.clamp(this.castElapsed / 0.58, 0, 1);
+    const castAnticipation = casting
+      ? 1 - THREE.MathUtils.smoothstep(castProgress, 0.08, 0.34)
+      : 0;
+    const castRelease = (casting
+      ? THREE.MathUtils.smoothstep(castProgress, 0.58, 1)
+      : this.castRecoveryRemaining / 0.18) * this.castBlend;
+    const castPower = this.castBlend;
+    this.previousCasting = casting;
     if (attacking && !this.previousAttacking) {
       this.attackSequence = _attackSequence % 3;
       this.attackProgress = 0;
@@ -133,7 +156,6 @@ export class ElfMageRig implements CharacterRig {
     const leftStep = Math.sin(gait + Math.PI) * stride;
     const jump = this.jumpBlend;
     const dodge = this.dodgeBlend;
-    const cast = this.castBlend;
     const attack = this.attackBlend;
     const block = this.blockBlend;
     const anticipation = 1 - THREE.MathUtils.smoothstep(this.attackProgress, 0, 0.31);
@@ -178,16 +200,27 @@ export class ElfMageRig implements CharacterRig {
       handAttackZ = 0.14 * swing * attackFade;
     }
 
-    this.pose('pelvis', -0.035 * Math.abs(rightStep), 0, Math.sin(gait * 0.5) * stride * 0.035);
-    this.pose('spine_01', -0.025 * this.sprintBlend - 0.12 * jump, Math.sin(gait * 0.5) * stride * 0.025, -0.2 * dodge);
-    this.pose('spine_02', -0.045 * cast - 0.08 * jump, 0, 0.12 * dodge);
+    this.pose(
+      'pelvis',
+      -0.035 * Math.abs(rightStep) - 0.035 * castAnticipation - 0.025 * castRelease,
+      0,
+      Math.sin(gait * 0.5) * stride * 0.035,
+    );
+    this.pose(
+      'spine_01',
+      -0.025 * this.sprintBlend - 0.12 * jump - 0.08 * castPower - 0.06 * castRelease,
+      Math.sin(gait * 0.5) * stride * 0.025 + 0.08 * castRelease,
+      -0.2 * dodge + 0.04 * castAnticipation,
+    );
+    this.pose('spine_02', -0.09 * castPower - 0.08 * jump - 0.06 * castRelease, 0, 0.12 * dodge);
     this.pose(
       'chest',
-      -0.08 * cast - 0.05 * jump + 0.12 * this.hitBlend + chestAttackX,
-      0.08 * cast + chestAttackY,
-      -0.32 * dodge + 0.08 * block + chestAttackZ,
+      -0.2 * castPower - 0.08 * castAnticipation - 0.12 * castRelease
+        - 0.05 * jump + 0.12 * this.hitBlend + chestAttackX,
+      0.12 * castPower + 0.14 * castAnticipation + 0.2 * castRelease + chestAttackY,
+      -0.32 * dodge + 0.08 * block + 0.06 * castRelease + chestAttackZ,
     );
-    this.pose('neck', -0.035 * cast + 0.06 * this.hitBlend, 0, 0);
+    this.pose('neck', -0.06 * castPower + 0.06 * this.hitBlend, 0, 0);
     this.pose('head', Math.sin(this.time * 1.15) * 0.012, Math.sin(this.time * 0.65) * 0.025, 0);
 
     this.pose('thigh_R', rightStep * 0.72 - 0.12 * jump + 0.22 * dodge, 0, -0.08 * dodge);
@@ -199,19 +232,38 @@ export class ElfMageRig implements CharacterRig {
 
     this.pose(
       'upperarm_R',
-      -rightStep * 0.52 - 0.58 * jump - 1.15 * cast + 0.24 * attack + shoulderAttackX,
+      -rightStep * 0.52 - 0.58 * jump - 1.25 * castPower
+        - 0.18 * castAnticipation - 0.38 * castRelease + 0.24 * attack + shoulderAttackX,
       0,
       -0.12 * block + shoulderAttackZ,
     );
     this.pose(
       'forearm_R',
-      -0.18 * Math.max(0, rightStep) - 0.3 * jump - 0.58 * cast - 0.24 * attack + forearmAttackX,
-      forearmAttackY,
+      -0.18 * Math.max(0, rightStep) - 0.3 * jump - 0.62 * castPower
+        - 0.2 * castAnticipation + 0.28 * castRelease - 0.24 * attack + forearmAttackX,
+      -0.12 * castAnticipation - 0.1 * castRelease + forearmAttackY,
       -0.12 * block,
     );
-    this.pose('hand_R', 0.06 * cast, -0.1 * cast + handAttackY, handAttackZ);
-    this.pose('upperarm_L', -leftStep * 0.52 - 0.58 * jump - 0.42 * cast - 0.2 * dodge - 0.28 * swing * attackFade, 0, 0.12 * block);
-    this.pose('forearm_L', -0.18 * Math.max(0, leftStep) - 0.3 * jump - 0.28 * cast, 0, 0.12 * block);
+    this.pose(
+      'hand_R',
+      0.1 * castPower + 0.06 * castRelease,
+      -0.14 * castPower - 0.08 * castRelease + handAttackY,
+      0.08 * castRelease + handAttackZ,
+    );
+    this.pose(
+      'upperarm_L',
+      -leftStep * 0.52 - 0.58 * jump - 0.5 * castPower
+        - 0.18 * castAnticipation - 0.28 * castRelease - 0.2 * dodge - 0.28 * swing * attackFade,
+      0,
+      0.12 * block + 0.08 * castRelease,
+    );
+    this.pose(
+      'forearm_L',
+      -0.18 * Math.max(0, leftStep) - 0.3 * jump - 0.38 * castPower
+        - 0.12 * castAnticipation + 0.1 * castRelease,
+      0,
+      0.12 * block,
+    );
     this.pose('hand_L', 0, 0, 0);
 
     if (dead) {

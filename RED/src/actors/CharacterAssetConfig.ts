@@ -89,6 +89,9 @@ export const GRAB3D_DWARF: RiggedCharacterAssetConfig = {
   path: 'assets/characters/races/dwarf-rigged-75k.glb',
   targetHeight: 1.4,
   proceduralFallback: false,
+  walkWhenMoving: true,
+  rootBoneName: 'Hips',
+  inPlaceRootMotionClips: ['walk', 'run'],
   animations: {
     walk: 'walk',
     run: 'run',

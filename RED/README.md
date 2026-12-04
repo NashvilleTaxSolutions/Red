@@ -144,3 +144,22 @@ The live transform trace also found the sword blade pose detached from the Knigh
 - After the correction, the browser trace placed the Buster Sword hilt about 0.02 m from the animated hand and kept its mount at a small hand-local offset. The attack diagnostic remained at “Waiting for active hit window,” however, and dragon health stayed at 480; successful Knight damage is not confirmed. Buster Sword hit registration, axe, side/rear approaches, repeated swings, and Mage spell damage therefore remain unverified for this change.
 - No gameplay screenshots are included as successful-hit evidence because none yet demonstrate a confirmed Knight hit. Physical-device testing was not performed.
 - The development-only browser test hook was removed. No deployment was made.
+
+## Dwarf locomotion and Elf casting
+
+The shipped Dwarf GLB has only `walk` and `run` clips. Both animate `Hips.position` with root travel, while gameplay movement is already driven by the physics controller; the animation root was therefore moving independently and lifting/shifting the rendered rig. The Dwarf now strips those root translation tracks, uses the imported walk clip for normal movement and run for sprinting, and retains the existing 1.4 m model/collider alignment. Its axe remains attached to the animated `RightHand`.
+
+The Elf GLB has no authored animation clips; its existing `ElfMageRig` pose system drives casting. Casting now has an anticipation phase, stronger spine/chest rotation and arm extension that reaches its release pose at the end of the existing 0.58 s cast (when the projectile launches), then a short recovery. The motion stays in the skeleton rather than translating the physics root, preserving grounded feet and staff attachment.
+
+### Files changed
+
+- `src/actors/CharacterAssetConfig.ts` — configures Dwarf in-place root motion and its locomotion clips.
+- `src/actors/GLTFCharacterRig.ts` — allows Dwarf walk/run clips to follow normal movement/sprint states without changing other characters.
+- `src/actors/ElfMageRig.ts` — strengthens the existing cast anticipation, release, and recovery pose.
+- `README.md` — records causes, changes, and remaining asset limitations.
+
+### Verification and limitations
+
+- The GLB metadata was inspected directly: Dwarf contains `walk` and `run` only, with animated `Hips.position`; Elf contains no authored clips.
+- `npm run build` passes. No dedicated test script exists. Per request, no extensive browser automation or screenshots were run.
+- The Dwarf asset has no idle or attack clip. Idle remains its imported bind pose; a true axe attack animation cannot be connected without an existing attack clip, which this task forbids inventing or replacing.

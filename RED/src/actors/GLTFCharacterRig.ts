@@ -46,6 +46,7 @@ export interface RiggedCharacterAssetConfig {
   proceduralFallback?: boolean;
   walkSpeed?: number;
   runSpeed?: number;
+  walkWhenMoving?: boolean;
   animationLibraryPath?: string;
   fallbackAnimations?: ActorAnimationMap;
   attackTimings?: Partial<Record<'light' | 'heavy', readonly AttackAnimationTiming[]>>;
@@ -285,9 +286,11 @@ export class GLTFCharacterRig implements CharacterRig {
     this.previousSprinting = sprinting;
     this.sprintTransitionRemaining = Math.max(0, this.sprintTransitionRemaining - delta);
     this.locomotionState = movement > 0.01
-      ? sprinting
-        ? this.sprintTransitionRemaining > 0 ? 'run' : 'sprint'
-        : 'run'
+      ? this.config.walkWhenMoving && !sprinting
+        ? 'walk'
+        : sprinting
+          ? this.sprintTransitionRemaining > 0 ? 'run' : 'sprint'
+          : 'run'
       : 'idle';
 
     const dodgeAnimationState: DodgeAnimationState | null = dodgeDirection === 'forward'
