@@ -31,13 +31,16 @@ import {
   getWeaponReachMultiplier,
 } from '../player/WeaponConfig';
 import { createWeaponMount, filterWeaponVariant } from '../player/WeaponMount';
-import { World } from '../world/World';
+import { World, type WorldPortal } from '../world/World';
 import { UI } from '../ui/UI';
 import {
   clipWeaponSweepToHitWindow,
   sweptBladeIntersectsCapsule,
   type WeaponBladePose,
 } from './SwordHitDetection';
+
+const PORTAL_TRIGGER_RADIUS = 1.35;
+const PORTAL_VERTICAL_TOLERANCE = 2.4;
 
 interface HitEffect {
   points: THREE.Points;
@@ -123,6 +126,9 @@ export class Game {
   private savedCharacter: CharacterData | null = null;
   private playing = false;
   private disposed = false;
+  private autoRun = true;
+  private transitionInProgress = false;
+  private activePortal: WorldPortal | null = null;
   private lastFrame = 0;
   private attackCooldown = 0;
   private frostSlowRemaining = 0;
@@ -201,6 +207,7 @@ export class Game {
       setGraphicsQuality: (quality) => this.setGraphicsQuality(quality),
       setBlocking: (blocked) => { this.blockTouch = blocked; },
       setSprinting: (sprinting) => { this.sprintTouch = sprinting; },
+      setAutoRun: (enabled) => { this.autoRun = enabled; },
     });
     this.canvas.addEventListener('pointerdown', this.onCanvasPointerDown);
     this.canvas.addEventListener('contextmenu', this.onCanvasContextMenu);
@@ -413,6 +420,7 @@ export class Game {
   }
 
   private updateGame(delta: number): void {
+    if (this.transitionInProgress) return;
     const player = this.player!;
     const creatures = this.creatures!;
     this.attackCooldown = Math.max(0, this.attackCooldown - delta);
@@ -432,17 +440,39 @@ export class Game {
       this.ui.toastMessage(`Camera · ${player.cameraManager.mode}`);
     }
 
-    player.blocking = !this.eruption && !player.isDodging && (this.blockTouch || this.input.isDown('KeyB'));
-    const movement = this.input.move();
-    const sprinting = this.sprintTouch || this.input.isDown('ShiftLeft') || this.input.isDown('ShiftRight');
-    if (this.input.dodgePressed && player.startDodge(movement, player.cameraManager.yaw)) {
+    const movementPaused = this.ui.isPanelOpen || this.respawnTimer > 0 || player.health <= 0;
+    const playerInput = this.input.move();
+    const autoRunning = this.autoRun && !movementPaused && !this.eruption;
+    const movement = movementPaused
+      ? { x: 0, y: 0 }
+      : autoRunning
+        ? { x: playerInput.x, y: -1 }
+        : playerInput;
+    const movementLength = Math.hypot(movement.x, movement.y);
+    if (movementLength > 1) {
+      movement.x /= movementLength;
+      movement.y /= movementLength;
+    }
+    player.blocking = !movementPaused && !this.eruption && !player.isDodging
+      && (this.blockTouch || this.input.isDown('KeyB'));
+    const sprinting = !movementPaused
+      && (this.sprintTouch || this.input.isDown('ShiftLeft') || this.input.isDown('ShiftRight'));
+    if (!movementPaused && this.input.dodgePressed && player.startDodge(movement, player.cameraManager.yaw)) {
       this.pendingAttack = null;
       this.attackCooldown = 0;
       this.comboWindow = 0;
       this.comboStep = 0;
     }
     this.input.dodgePressed = false;
-    player.update(delta, movement, player.cameraManager.yaw, sprinting, this.input.jumpPressed, look);
+    player.update(
+      delta,
+      movement,
+      player.cameraManager.yaw,
+      sprinting,
+      !movementPaused && this.input.jumpPressed,
+      look,
+      autoRunning,
+    );
     this.input.jumpPressed = false;
     if (this.input.castPressed) this.beginArcaneCast(player);
     this.input.castPressed = false;
@@ -483,6 +513,8 @@ export class Game {
 
     this.physics.step();
     player.capturePostPhysics(delta);
+    this.updatePortalActivation();
+    if (this.transitionInProgress) return;
     this.updateArcaneSpell(delta, player, creatures.creatures);
     this.updatePendingAttack(delta);
     this.updateEruption(delta, creatures.creatures);
@@ -1256,17 +1288,40 @@ export class Game {
     }
   }
 
-  private interact(): void {
-    const player = this.player!;
-    const portal = this.world.portals.find(({ position }) => position.distanceTo(player.model.position) < 3);
-    if (portal) {
-      if (portal.floor !== null && !player.character.tower.unlockedFloors.includes(portal.floor)) {
+  private updatePortalActivation(): void {
+    const player = this.player;
+    if (!player) return;
+    const position = player.model.position;
+    const portal = this.world.portals.find(({ position: portalPosition }) =>
+      Math.hypot(position.x - portalPosition.x, position.z - portalPosition.z) <= PORTAL_TRIGGER_RADIUS
+      && Math.abs(position.y - portalPosition.y) <= PORTAL_VERTICAL_TOLERANCE,
+    ) ?? null;
+    const entered = portal !== this.activePortal;
+    this.activePortal = portal;
+    if (!portal) return;
+
+    if (portal.floor !== null && !player.character.tower.unlockedFloors.includes(portal.floor)) {
+      if (entered) {
         this.ui.toastMessage(`${portal.label} remains sealed · defeat the previous floor boss first.`);
-        return;
       }
-      this.transitionTo(portal.destination);
       return;
     }
+    if (this.transitionInProgress) return;
+
+    this.transitionInProgress = true;
+    void this.ui.playPortalTransition(() => this.transitionTo(portal.destination))
+      .catch((error: unknown) => {
+        console.error(`Could not transition through "${portal.label}".`, error);
+        this.ui.toastMessage('Portal transition failed · return to the portal and try again.');
+      })
+      .finally(() => {
+        this.transitionInProgress = false;
+        this.activePortal = null;
+      });
+  }
+
+  private interact(): void {
+    const player = this.player!;
     const dropIndex = this.lootDrops.findIndex(({ mesh }) => mesh.position.distanceTo(player.model.position) < 2.7);
     if (dropIndex !== -1) {
       const [drop] = this.lootDrops.splice(dropIndex, 1);
@@ -1420,11 +1475,10 @@ export class Game {
     const position = this.player!.model.position;
     const portal = this.world.portals.find(({ position: portalPosition }) => portalPosition.distanceTo(position) < 3);
     if (portal) {
-
       const locked = portal.floor !== null && !this.player!.character.tower.unlockedFloors.includes(portal.floor);
       this.promptText = locked
-        ? `E · ${portal.label} sealed`
-        : `E · ${portal.label}`;
+        ? `SEALED · defeat the previous floor boss first`
+        : `PORTAL · ${portal.label}`;
       return;
     }
     const drop = this.lootDrops.find(({ mesh }) => mesh.position.distanceTo(position) < 2.7);
@@ -1503,6 +1557,7 @@ export class Game {
 
   private transitionTo(location: GameLocation): void {
     if (!this.player) return;
+    this.activePortal = null;
     const character = this.player.character;
     if (location.startsWith('floor')) {
       const floor = Number(location.slice(-1));

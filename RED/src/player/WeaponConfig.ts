@@ -3,13 +3,15 @@ import type { CharacterClass, Race } from '../core/types';
 
 export type WeaponCategory = 'greatsword' | 'sword' | 'dagger' | 'staff' | 'axe';
 export type WeaponLengthAxis = 'x' | 'y' | 'z';
-export type WeaponGripEnd = 'min-x' | 'max-x' | 'min-y' | 'max-y' | 'min-z' | 'max-z';
+export type WeaponGripEnd = 'min-x' | 'max-x' | 'min-y' | 'max-y' | 'min-z' | 'max-z' | 'min' | 'max';
 export type WeaponRarity = 'Common' | 'Rare' | 'Epic' | 'Legendary';
 
 export interface WeaponAttachmentConfig {
   socketName: 'WeaponSocket' | 'ElfWeaponSocket' | 'hand_R';
   gripEnd: WeaponGripEnd;
   lengthAxis: WeaponLengthAxis;
+  lengthDirection?: readonly [number, number, number];
+  /** Source-model distance from the grip end to the center of the palm. */
   gripOffset: number;
   targetHeight: number;
   firstPersonScale: number;
@@ -237,7 +239,7 @@ const ANIME_WEAPONS: readonly WeaponAssetConfig[] = [
     description: 'A crescent-bladed anime axe from the CC0 Anime Axe Kit.',
     rarity: 'Epic', handedness: 'two-handed', twoHandGripSupported: false,
     damageMultiplier: 1.2, attackSpeed: 0.86, reach: 1.2, animationStyle: 'greatsword',
-    attachment: { socketName: 'hand_R', lengthAxis: 'y', gripEnd: 'min-y', targetHeight: 1.58, gripOffset: 0.19, firstPersonScale: 0.7 },
+    attachment: { socketName: 'hand_R', lengthAxis: 'y', gripEnd: 'min-y', targetHeight: 1.58, gripOffset: 0.3, firstPersonScale: 0.7 },
   },
   {
     id: 'halo-wing-axe', displayName: 'Halo Wing Axe',
@@ -287,7 +289,7 @@ export const EQUIPPABLE_WEAPONS: Readonly<Record<string, WeaponAssetConfig>> = {
     attachment: {
       socketName: 'hand_R',
       targetHeight: 0.85,
-      gripEnd: 'min-z',
+      gripEnd: 'max-z',
       lengthAxis: 'z',
       gripOffset: 0.152,
       firstPersonScale: 1,
@@ -407,8 +409,9 @@ export const EQUIPPABLE_WEAPONS: Readonly<Record<string, WeaponAssetConfig>> = {
     attachment: {
       socketName: 'hand_R',
       targetHeight: 1.8,
-      gripEnd: 'min-z',
+      gripEnd: 'max',
       lengthAxis: 'z',
+      lengthDirection: [0, -1, 1],
       gripOffset: 0.22,
       firstPersonScale: 0.58,
     },

@@ -16,8 +16,8 @@ import {
 } from '../actors/GLTFCharacterRig';
 import { ElfMageRig } from '../actors/ElfMageRig';
 import { disposeActorModel } from '../actors/ActorGeometry';
-import { getWeaponAssetConfig } from './WeaponConfig';
-import { createWeaponMount, filterWeaponVariant } from './WeaponMount';
+import { getWeaponAssetConfig, type WeaponAttachmentConfig } from './WeaponConfig';
+import { createWeaponMount, filterWeaponVariant, getWeaponGripPlacement } from './WeaponMount';
 import {
   dodgeTravelFraction,
   getDodgeDirection,
@@ -82,6 +82,8 @@ export class Player {
   private thirdPersonWeapon: {
     loaded: LoadedModel;
     root: THREE.Group;
+    gripToTip: THREE.Vector3;
+    attachment: WeaponAttachmentConfig;
     bladeHilt: THREE.Vector3;
     bladeTip: THREE.Vector3;
   } | null = null;
@@ -613,7 +615,8 @@ export class Player {
         config.attachment,
         config.attachment.firstPersonScale,
       );
-      this.resolveWeaponSocket(this.visualRig.model, config.attachment.socketName);
+      const socket = this.resolveWeaponSocket(this.visualRig.model, config.attachment.socketName);
+      getWeaponGripPlacement(this.visualRig.model, socket, config.attachment);
     } catch (error) {
       this.assets.releaseModel(thirdPerson.scene);
       this.assets.releaseModel(firstPerson.scene);
@@ -624,6 +627,8 @@ export class Player {
     this.thirdPersonWeapon = {
       loaded: thirdPerson,
       root: thirdPersonMount.root,
+      gripToTip: thirdPersonMount.gripToTip,
+      attachment: config.attachment,
       bladeHilt: thirdPersonMount.bladeHilt,
       bladeTip: thirdPersonMount.bladeTip,
     };
@@ -654,6 +659,12 @@ export class Player {
   private mountThirdPersonWeapon(rig: THREE.Object3D, socketName = 'WeaponSocket'): void {
     if (!this.thirdPersonWeapon) return;
     const socket = this.resolveWeaponSocket(rig, socketName);
+    const placement = getWeaponGripPlacement(rig, socket, this.thirdPersonWeapon.attachment);
+    this.thirdPersonWeapon.root.quaternion.setFromUnitVectors(
+      this.thirdPersonWeapon.gripToTip,
+      placement.direction,
+    );
+    this.thirdPersonWeapon.root.position.copy(placement.position);
     for (const part of this.defaultWeaponParts) part.visible = false;
     socket.add(this.thirdPersonWeapon.root);
   }
@@ -705,6 +716,7 @@ export class Player {
     sprinting: boolean,
     jumping: boolean,
     look: { x: number; y: number },
+    autoRunning = false,
   ): void {
     this.elapsed += delta;
     this.dodgeCooldownRemaining = Math.max(0, this.dodgeCooldownRemaining - delta);
@@ -725,8 +737,10 @@ export class Player {
       this.model.rotation.y += yawDelta * (1 - Math.exp(-10 * delta));
     }
 
-    const wantsSprint = sprinting && (move.y !== 0 || move.x !== 0) && this.dodgeRemaining <= 0;
-    const canSprint = wantsSprint && this.stamina > 0;
+    const movingInput = move.y !== 0 || move.x !== 0;
+    const automaticRun = autoRunning && !sprinting && movingInput && this.dodgeRemaining <= 0;
+    const wantsSprint = (sprinting || automaticRun) && movingInput && this.dodgeRemaining <= 0;
+    const canSprint = wantsSprint && (automaticRun || this.stamina > 0);
     const movementConfig = PLAYER_CHARACTER_ASSETS[this.character.race];
     const speed = (canSprint
       ? movementConfig?.runSpeed ?? 7.5
@@ -745,7 +759,7 @@ export class Player {
       this.stamina -= 12;
     }
     if (!dodging) {
-      if (canSprint) this.stamina = Math.max(0, this.stamina - delta * 16);
+      if (canSprint && !automaticRun) this.stamina = Math.max(0, this.stamina - delta * 16);
       else if (this.staminaRecoveryDelayRemaining === 0) {
         this.stamina = Math.min(this.character.attributes.stamina, this.stamina + delta * 10);
       }

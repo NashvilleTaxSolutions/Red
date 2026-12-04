@@ -6,7 +6,7 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { retargetClip } from 'three/addons/utils/SkeletonUtils.js';
 import { PATCH_ANIMATED_KNIGHT } from './actors/CharacterAssetConfig';
 import { EQUIPPABLE_WEAPONS } from './player/WeaponConfig';
-import { createWeaponMount } from './player/WeaponMount';
+import { createWeaponMount, getWeaponGripPlacement } from './player/WeaponMount';
 import './animation-preview.css';
 
 type ViewName = 'front' | 'side' | 'back';
@@ -451,9 +451,13 @@ function setCamera(view: ViewName): void {
   });
 }
 
-function createWeaponRoot(loaded: GLTF): THREE.Group {
+function createWeaponRoot(loaded: GLTF, rig: THREE.Object3D, hand: THREE.Bone): THREE.Group {
   const config = EQUIPPABLE_WEAPONS.Broadsword;
-  return createWeaponMount(loaded.scene, config.attachment).root;
+  const mount = createWeaponMount(loaded.scene, config.attachment);
+  const placement = getWeaponGripPlacement(rig, hand, config.attachment);
+  mount.root.quaternion.setFromUnitVectors(mount.gripToTip, placement.direction);
+  mount.root.position.copy(placement.position);
+  return mount.root;
 }
 
 async function loadKnight(): Promise<void> {
@@ -491,8 +495,8 @@ async function loadKnight(): Promise<void> {
       object.receiveShadow = true;
     }
   });
-  hand.add(createWeaponRoot(weapon));
-  weaponRoot = hand.children[hand.children.length - 1] as THREE.Group;
+  weaponRoot = createWeaponRoot(weapon, gltf.scene, hand);
+  hand.add(weaponRoot);
   weaponRoot.visible = weaponToggle!.checked;
   knightRoot.add(gltf.scene);
   targetGltf = gltf;

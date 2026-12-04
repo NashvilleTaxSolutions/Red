@@ -37,6 +37,7 @@ export interface UIActions {
   setGraphicsQuality: (quality: GraphicsQuality) => void;
   setBlocking: (blocked: boolean) => void;
   setSprinting: (sprinting: boolean) => void;
+  setAutoRun: (enabled: boolean) => void;
 }
 
 type GamePanelName = 'inventory' | 'equipment' | 'character' | 'companion' | 'quests' | 'map' | 'settings';
@@ -87,6 +88,7 @@ interface MobileControlSettings {
   opacity: number;
   leftHanded: boolean;
   labels: boolean;
+  autoRun: boolean;
 }
 
 interface MobileAction {
@@ -104,6 +106,7 @@ const DEFAULT_MOBILE_CONTROLS: MobileControlSettings = {
   opacity: 0.88,
   leftHanded: false,
   labels: true,
+  autoRun: true,
 };
 
 function loadMobileControlSettings(): MobileControlSettings {
@@ -118,6 +121,7 @@ function loadMobileControlSettings(): MobileControlSettings {
       opacity: typeof value.opacity === 'number' ? Math.min(1, Math.max(0.35, value.opacity)) : DEFAULT_MOBILE_CONTROLS.opacity,
       leftHanded: value.leftHanded === true,
       labels: value.labels !== false,
+      autoRun: value.autoRun !== false,
     };
   } catch {
     return { ...DEFAULT_MOBILE_CONTROLS };
@@ -139,6 +143,7 @@ export class UI {
   private readonly hud: HTMLDivElement;
   private readonly toast: HTMLDivElement;
   private readonly gamePanel: HTMLDivElement;
+  private readonly portalTransition: HTMLDivElement;
   private toastTimeout = 0;
   private panelCloseTimeout = 0;
   private selectedRace: Race = 'Human';
@@ -198,7 +203,11 @@ export class UI {
     this.toast.className = 'toast';
     this.gamePanel = document.createElement('div');
     this.gamePanel.className = 'game-panel-overlay hidden';
-    root.append(this.menu, this.hud, this.toast, this.gamePanel);
+    this.portalTransition = document.createElement('div');
+    this.portalTransition.className = 'portal-transition';
+    this.portalTransition.setAttribute('aria-hidden', 'true');
+    this.portalTransition.textContent = 'CROSSING THE VEIL';
+    root.append(this.menu, this.hud, this.toast, this.gamePanel, this.portalTransition);
     this.renderMenu(null);
     this.menu.classList.add('hidden');
     this.root.addEventListener('click', this.onRootClick);
@@ -213,6 +222,11 @@ export class UI {
     window.addEventListener('orientationchange', this.onOrientationChange);
     window.visualViewport?.addEventListener('resize', this.applyMobileControlSettings);
     window.addEventListener('keydown', this.onGlobalKeyDown);
+    this.actions.setAutoRun(this.mobileControlSettings.autoRun);
+  }
+
+  get isPanelOpen(): boolean {
+    return this.activePanel !== null;
   }
 
   dispose(): void {
@@ -239,7 +253,21 @@ export class UI {
     this.hud.remove();
     this.toast.remove();
     this.gamePanel.remove();
+    this.portalTransition.remove();
     this.buttons.clear();
+  }
+
+  async playPortalTransition(transition: () => void): Promise<void> {
+    this.portalTransition.classList.add('visible');
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
+    try {
+      transition();
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    } finally {
+      this.portalTransition.classList.remove('visible');
+    }
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 220));
   }
 
   private renderMenu(save: CharacterData | null): void {
@@ -531,8 +559,9 @@ export class UI {
     const target = event.target;
     if (target instanceof HTMLInputElement && target.dataset.mobileSetting) {
       const setting = target.dataset.mobileSetting as keyof MobileControlSettings;
-      if (setting === 'leftHanded' || setting === 'labels') {
+      if (setting === 'leftHanded' || setting === 'labels' || setting === 'autoRun') {
         this.mobileControlSettings[setting] = target.checked;
+        if (setting === 'autoRun') this.actions.setAutoRun(target.checked);
       } else {
         const value = Number(target.value);
         if (!Number.isFinite(value)) return;
@@ -1101,6 +1130,7 @@ export class UI {
           <div class="mobile-setting"><label for="mobile-joystick-size"><span>JOYSTICK SIZE</span><output id="mobile-joystick-size-value">${this.mobileControlSettings.joystickSize}px</output></label><input id="mobile-joystick-size" type="range" min="84" max="152" step="4" value="${this.mobileControlSettings.joystickSize}" data-mobile-setting="joystickSize"></div>
           <div class="mobile-setting"><label for="mobile-button-size"><span>BUTTON SIZE</span><output id="mobile-button-size-value">${this.mobileControlSettings.buttonSize}px</output></label><input id="mobile-button-size" type="range" min="44" max="76" step="4" value="${this.mobileControlSettings.buttonSize}" data-mobile-setting="buttonSize"></div>
           <div class="mobile-setting"><label for="mobile-control-opacity"><span>CONTROL OPACITY</span><output id="mobile-control-opacity-value">${Math.round(this.mobileControlSettings.opacity * 100)}%</output></label><input id="mobile-control-opacity" type="range" min="35" max="100" step="5" value="${Math.round(this.mobileControlSettings.opacity * 100)}" data-mobile-setting="opacity"></div>
+          <label class="mobile-toggle"><span>AUTO-RUN FORWARD</span><input type="checkbox" data-mobile-setting="autoRun" ${this.mobileControlSettings.autoRun ? 'checked' : ''}></label>
           <label class="mobile-toggle"><span>LEFT-HANDED LAYOUT</span><input type="checkbox" data-mobile-setting="leftHanded" ${this.mobileControlSettings.leftHanded ? 'checked' : ''}></label>
           <label class="mobile-toggle"><span>BUTTON LABELS</span><input type="checkbox" data-mobile-setting="labels" ${this.mobileControlSettings.labels ? 'checked' : ''}></label>
           <div><span>CREATURE TEST</span><button type="button" data-action="toggle-tyrannosaurus">${update?.tyrannosaurusTestActive ? 'REMOVE T-REX' : 'PLACE T-REX'}</button></div>

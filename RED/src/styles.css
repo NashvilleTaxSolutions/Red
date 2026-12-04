@@ -236,6 +236,8 @@ button { color: inherit; }
 
 .game-panel-overlay { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); background: rgba(4, 8, 6, .7); pointer-events: auto; backdrop-filter: blur(7px); animation: panel-fade-in .2s ease both; }
 .game-panel-overlay.is-closing { animation: panel-fade-out .2s ease both; }
+.portal-transition { position: absolute; z-index: 8; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(7, 11, 12, .94), #020405 76%); color: #d6c492; font: 11px 'Marcellus', Georgia, serif; letter-spacing: .24em; opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.portal-transition.visible { opacity: 1; }
 @keyframes panel-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes panel-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .game-panel { position: relative; display: flex; width: min(680px, 100%); max-height: min(78dvh, 720px); flex-direction: column; overflow: hidden; border: 1px solid rgba(207, 183, 118, .43); background: linear-gradient(145deg, rgba(25, 37, 29, .98), rgba(12, 20, 15, .98)); box-shadow: 0 24px 80px #0009; animation: panel-rise .24s ease both; }
