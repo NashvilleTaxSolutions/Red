@@ -41,6 +41,7 @@ import { UI } from '../ui/UI';
 import {
   clipWeaponSweepToHitWindow,
   sweptBladeIntersectsCapsule,
+  type WeaponHitCapsule,
   type WeaponBladePose,
 } from './SwordHitDetection';
 
@@ -75,6 +76,20 @@ interface AttackDebugTiming {
   heavy: boolean;
   hitStart: number;
   hitEnd: number;
+}
+
+interface MeleeDebugState {
+  attack: string;
+  weapon: string;
+  hitWindow: string;
+  previousPose: WeaponBladePose | null;
+  currentPose: WeaponBladePose | null;
+  target: string;
+  collider: string;
+  result: string;
+  damageSubmitted: number;
+  healthBefore: number | null;
+  healthAfter: number | null;
 }
 
 interface PendingSpell {
@@ -143,6 +158,19 @@ export class Game {
   private lastAttackTiming: AttackDebugTiming | null = null;
   private lastAttackElapsed = 0;
   private lastRegisteredHitCount = 0;
+  private lastMeleeDebug: MeleeDebugState = {
+    attack: 'idle',
+    weapon: 'none',
+    hitWindow: 'inactive',
+    previousPose: null,
+    currentPose: null,
+    target: 'none',
+    collider: 'none',
+    result: 'No melee attack yet.',
+    damageSubmitted: 0,
+    healthBefore: null,
+    healthAfter: null,
+  };
   private readonly hitEffects: HitEffect[] = [];
   private combatDebugPanel: HTMLPreElement | null = null;
   private combatDebugVisible = false;
@@ -620,6 +648,19 @@ export class Game {
     };
     this.lastAttackElapsed = 0;
     this.lastRegisteredHitCount = 0;
+    this.lastMeleeDebug = {
+      attack: heavy ? 'heavy' : 'light',
+      weapon: player.character.equipment[0] ?? 'none',
+      hitWindow: `${timing.hitStart.toFixed(3)}-${timing.hitEnd.toFixed(3)}s`,
+      previousPose,
+      currentPose: previousPose,
+      target: 'none',
+      collider: 'none',
+      result: useWeaponSweep ? 'Waiting for active hit window.' : 'Waiting for legacy hit window.',
+      damageSubmitted: 0,
+      healthBefore: null,
+      healthAfter: null,
+    };
     this.pendingAttack = {
       damage,
       sequence,
@@ -887,7 +928,7 @@ export class Game {
         offset.length() <= this.getMeleeRange(creature)
         && offset.normalize().dot(forward) > 0.2,
       )
-      .filter(({ creature }) => this.getMeleeHitDirection(creature) !== null)
+      .filter(({ creature }) => this.getMeleeHitDirection(creature, creature.weaponHitCapsule).direction !== null)
       .sort((a, b) =>
         Number(Boolean(b.creature.bossId)) - Number(Boolean(a.creature.bossId))
         || a.creature.model.position.distanceTo(player.model.position)
@@ -895,24 +936,41 @@ export class Game {
       )[0]?.creature ?? null;
   }
 
-  private getMeleeHitDirection(target: Creature): THREE.Vector3 | null {
+  private getMeleeHitDirection(
+    target: Creature,
+    capsule: WeaponHitCapsule,
+  ): { direction: THREE.Vector3 | null; reason: string } {
     const player = this.player!;
-    const offset = target.model.position.clone().sub(player.model.position);
+    const origin = new THREE.Vector3(
+      player.model.position.x,
+      player.model.position.y + 1,
+      player.model.position.z,
+    );
+    const capsuleAxis = capsule.end.clone().sub(capsule.start);
+    const axisLengthSquared = capsuleAxis.lengthSq();
+    const closestPoint = capsule.start.clone();
+    if (axisLengthSquared > 1e-8) {
+      const projection = origin.clone().sub(capsule.start).dot(capsuleAxis) / axisLengthSquared;
+      closestPoint.addScaledVector(capsuleAxis, THREE.MathUtils.clamp(projection, 0, 1));
+    }
+    const targetOffset = closestPoint.clone().sub(player.model.position);
+    const direction = targetOffset.clone().setY(0);
+    if (direction.lengthSq() < 1e-8) direction.set(0, 0, -1);
+    direction.normalize();
     const range = this.getMeleeRange(target);
-    if (offset.length() > range) return null;
+    const surfaceDistance = Math.max(0, origin.distanceTo(closestPoint) - capsule.radius);
+    if (surfaceDistance > range) {
+      return { direction: null, reason: `outside reach (${surfaceDistance.toFixed(2)}m)` };
+    }
 
-    const direction = offset.normalize();
     const forward = new THREE.Vector3(-Math.sin(player.cameraManager.yaw), 0, -Math.cos(player.cameraManager.yaw));
-    if (direction.dot(forward) <= 0.2) return null;
+    if (direction.dot(forward) <= 0.2) {
+      return { direction: null, reason: 'target is outside the forward attack arc' };
+    }
 
-    const playerPosition = player.model.position;
-    const capsule = target.weaponHitCapsule;
-    const targetPosition = capsule.start.clone().lerp(capsule.end, 0.5);
-    const origin = new THREE.Vector3(playerPosition.x, playerPosition.y + 1, playerPosition.z);
-    const destination = targetPosition;
-    const rayDirection = destination.sub(origin);
+    const rayDirection = closestPoint.clone().sub(origin);
     const distance = rayDirection.length();
-    if (distance <= 0) return direction;
+    if (distance <= 1e-6) return { direction, reason: 'connected at contact' };
     rayDirection.normalize();
     const hit = this.physics.queryPipeline.castRay(
       this.physics.bodies,
@@ -924,7 +982,15 @@ export class Game {
       undefined,
       player.collider.handle,
     );
-    return hit?.collider.handle === target.collider.handle ? direction : null;
+    if (hit && hit.collider.handle !== target.collider.handle) {
+      const label = hit.collider.parent()?.userData;
+      const blocker = label && typeof label === 'object' && 'label' in label
+        && typeof label.label === 'string'
+        ? label.label
+        : 'another collider';
+      return { direction: null, reason: `line of sight blocked by ${blocker}` };
+    }
+    return { direction, reason: 'target volume and line of sight accepted' };
   }
 
   private getMeleeRange(target: Creature): number {
@@ -1041,6 +1107,19 @@ export class Game {
     const frameEnd = frameStart + delta;
     const currentPose = player.weaponBladePose();
     const activeTimeOverlap = frameEnd >= attack.hitStart && frameStart <= attack.hitEnd;
+    this.lastMeleeDebug = {
+      ...this.lastMeleeDebug,
+      hitWindow: `${attack.elapsed.toFixed(3)}s · ${attack.hitStart.toFixed(3)}-${attack.hitEnd.toFixed(3)}s · ${
+        activeTimeOverlap ? 'active' : 'inactive'
+      }`,
+      currentPose,
+      target: 'none',
+      collider: 'none',
+      result: activeTimeOverlap ? 'Checking blade sweep against target volumes.' : 'Outside active damage window.',
+      damageSubmitted: 0,
+      healthBefore: null,
+      healthAfter: null,
+    };
     if (attack.useWeaponSweep && currentPose) {
       const previousPose = attack.previousPose ?? currentPose;
       const activeSweep = clipWeaponSweepToHitWindow(
@@ -1052,18 +1131,43 @@ export class Game {
         attack.hitEnd,
       );
       if (activeSweep) {
+        this.lastMeleeDebug.previousPose = activeSweep.previous;
+        this.lastMeleeDebug.currentPose = activeSweep.current;
+        let intersectedTargetVolume = false;
         for (const creature of this.creatures?.creatures ?? []) {
           if (creature.mood === 'dead' || creature.mood === 'tamed' || attack.hitCreatures.has(creature)) {
             continue;
           }
-          if (!sweptBladeIntersectsCapsule(activeSweep, creature.weaponHitCapsule)) continue;
-          const direction = this.getMeleeHitDirection(creature);
-          if (!direction) continue;
+          const hitCapsule = creature.weaponHitCapsules.find((capsule) =>
+            sweptBladeIntersectsCapsule(activeSweep, capsule),
+          );
+          if (!hitCapsule) continue;
+          intersectedTargetVolume = true;
+          const hit = this.getMeleeHitDirection(creature, hitCapsule);
+          if (!hit.direction) {
+            this.lastMeleeDebug = {
+              ...this.lastMeleeDebug,
+              target: creature.displayName,
+              collider: `${creature.collider.handle}`,
+              result: `Rejected: ${hit.reason}`,
+            };
+            continue;
+          }
 
           const firstHit = attack.hitCreatures.size === 0;
           attack.hitCreatures.add(creature);
           this.lastRegisteredHitCount = attack.hitCreatures.size;
-          creature.takeDamage(attack.damage, direction);
+          const healthBefore = creature.health;
+          creature.takeDamage(attack.damage, hit.direction);
+          this.lastMeleeDebug = {
+            ...this.lastMeleeDebug,
+            target: creature.displayName,
+            collider: `${creature.collider.handle}`,
+            result: 'Accepted · damage submitted.',
+            damageSubmitted: attack.damage,
+            healthBefore,
+            healthAfter: creature.health,
+          };
           this.addEruptionCharge(6);
           this.spawnHitEffect(
             creature.model.position.clone().add(new THREE.Vector3(0, creature.height * 0.55, 0)),
@@ -1075,16 +1179,31 @@ export class Game {
             `${attack.heavy ? 'Heavy' : 'Light'} combo ${attack.sequence + 1}/3 · ${creature.displayName} · ${Math.ceil(attack.damage)} damage`,
           );
         }
+        if (!intersectedTargetVolume) {
+          this.lastMeleeDebug.result = 'Missed: swept blade did not intersect any target volume.';
+        }
+      } else if (activeTimeOverlap) {
+        this.lastMeleeDebug.result = 'Active frame had no clipped blade sweep.';
       }
     } else if (activeTimeOverlap && !attack.legacyResolved) {
       attack.legacyResolved = true;
       const target = attack.legacyTarget;
       if (target && target.mood !== 'dead' && target.mood !== 'tamed') {
-        const direction = this.getMeleeHitDirection(target);
-        if (direction) {
+        const hit = this.getMeleeHitDirection(target, target.weaponHitCapsule);
+        if (hit.direction) {
           attack.hitCreatures.add(target);
           this.lastRegisteredHitCount = attack.hitCreatures.size;
-          target.takeDamage(attack.damage, direction);
+          const healthBefore = target.health;
+          target.takeDamage(attack.damage, hit.direction);
+          this.lastMeleeDebug = {
+            ...this.lastMeleeDebug,
+            target: target.displayName,
+            collider: `${target.collider.handle}`,
+            result: 'Accepted · damage submitted.',
+            damageSubmitted: attack.damage,
+            healthBefore,
+            healthAfter: target.health,
+          };
           this.addEruptionCharge(6);
           this.spawnHitEffect(
             target.model.position.clone().add(new THREE.Vector3(0, target.height * 0.55, 0)),
@@ -1095,6 +1214,13 @@ export class Game {
           this.ui.toastMessage(
             `${attack.heavy ? 'Heavy' : 'Light'} combo ${attack.sequence + 1}/3 · ${target.displayName} · ${Math.ceil(attack.damage)} damage`,
           );
+        } else {
+          this.lastMeleeDebug = {
+            ...this.lastMeleeDebug,
+            target: target.displayName,
+            collider: `${target.collider.handle}`,
+            result: `Rejected: ${hit.reason}`,
+          };
         }
       }
     }
@@ -1173,6 +1299,9 @@ export class Game {
         : movement.bodyType === RAPIER.RigidBodyType.Dynamic ? 'Dynamic' : 'Fixed';
     const cameraObstruction = player.cameraManager.lastObstruction;
     const bossBodyPosition = boss?.body.translation();
+    const formatPose = (pose: WeaponBladePose | null): string => pose
+      ? `hilt (${pose.hilt.x.toFixed(2)}, ${pose.hilt.y.toFixed(2)}, ${pose.hilt.z.toFixed(2)}) → tip (${pose.tip.x.toFixed(2)}, ${pose.tip.y.toFixed(2)}, ${pose.tip.z.toFixed(2)})`
+      : 'unavailable';
     this.combatDebugPanel.textContent = [
       'MOVEMENT / COMBAT DIAGNOSTICS · F8 hide',
       `RESULT: ${diagnostic}`,
@@ -1203,6 +1332,13 @@ export class Game {
       `Combo stage: ${this.comboWindow > 0 ? this.comboStep + 1 : 0}/3 · ${timing?.heavy ? 'heavy' : 'light'}`,
       `Stamina: ${player.stamina.toFixed(1)}`,
       `Registered hits: ${this.lastRegisteredHitCount}`,
+      `Melee weapon/attack: ${this.lastMeleeDebug.weapon} · ${this.lastMeleeDebug.attack}`,
+      `Melee active window: ${this.lastMeleeDebug.hitWindow}`,
+      `Blade sweep start: ${formatPose(this.lastMeleeDebug.previousPose)}`,
+      `Blade sweep end: ${formatPose(this.lastMeleeDebug.currentPose)}`,
+      `Melee target: ${this.lastMeleeDebug.target} · collider ${this.lastMeleeDebug.collider}`,
+      `Melee filter: ${this.lastMeleeDebug.result}`,
+      `Damage: ${this.lastMeleeDebug.damageSubmitted.toFixed(1)} · health ${this.lastMeleeDebug.healthBefore ?? '--'} → ${this.lastMeleeDebug.healthAfter ?? '--'}`,
       `Weapon sweep: ${player.weaponBladePose() ? 'hand_R blade ready' : 'waiting for equipped weapon'}`,
       `Weapon load: requested ${weaponLoad.requestedWeapon} · equipped ${weaponLoad.equippedWeapon ?? 'none'} · socket ${weaponLoad.socketName} (${weaponLoad.socketType})`,
       `Weapon render: ${weapon ? `${weapon.name} · ${weapon.visible ? 'visible' : 'HIDDEN'} · ${weapon.visibleMeshCount}/${weapon.meshCount} meshes · valid geometry ${weapon.hasValidGeometry}` : 'none'}`,

@@ -182,6 +182,33 @@ export class Creature {
     };
   }
 
+  get weaponHitCapsules(): Array<{ start: THREE.Vector3; end: THREE.Vector3; radius: number }> {
+    if (this.bossConfig?.style !== 'eastern') return [this.weaponHitCapsule];
+
+    this.model.updateWorldMatrix(true, true);
+    const hitCapsules: Array<{ start: THREE.Vector3; end: THREE.Vector3; radius: number }> = [];
+    const addBoneChain = (names: readonly string[], radius: number): void => {
+      const points = names
+        .map((name) => this.visualRig.model.getObjectByName(name))
+        .filter((bone): bone is THREE.Bone => bone instanceof THREE.Bone)
+        .map((bone) => bone.getWorldPosition(new THREE.Vector3()));
+      for (let index = 1; index < points.length; index++) {
+        hitCapsules.push({ start: points[index - 1], end: points[index], radius });
+      }
+    };
+
+    addBoneChain(['Hips', 'Spine1', 'Spine2', 'Spine3', 'Spine4', 'Spine5', 'Chest'], 0.62);
+    addBoneChain(['Chest', 'Neck1', 'Neck2', 'Neck3', 'Neck4', 'Head'], 0.48);
+    addBoneChain(['Hips', 'Tail1', 'Tail2', 'Tail3', 'Tail4', 'Tail5', 'Tail6', 'Tail7'], 0.34);
+    const head = this.visualRig.model.getObjectByName('Head');
+    if (head instanceof THREE.Bone) {
+      const position = head.getWorldPosition(new THREE.Vector3());
+      hitCapsules.push({ start: position, end: position.clone(), radius: 0.62 });
+    }
+
+    return hitCapsules.length ? hitCapsules : [this.weaponHitCapsule];
+  }
+
   groundHeightAt(x: number, z: number): number {
     return this.surfaceHeightAt(x, z) + this.groundOffset;
   }

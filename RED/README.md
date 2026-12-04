@@ -123,3 +123,24 @@ Portals now activate when the player enters the existing world-space trigger vol
 - Browser rendering used headless Chromium with SwiftShader, not a physical phone or a hardware-accelerated browser. The portal integration check exercised the real trigger and transition code at the portal coordinates, but did not physically walk the full route from spawn into the trigger; software-rendered gameplay advanced too slowly for that route test.
 - The angle screenshots show the imported Knight in its bind pose. Gameplay movement and combat inputs were exercised, but a screenshot sequence of the sword through every individual idle, run, attack, block, and dodge animation was not captured.
 - The physical staircase was left unchanged and was not independently traversed in this final verification.
+
+## Eastern Dragon melee damage
+
+The original browser trace reached the Knight's weapon sweep, but the sweep missed all dragon hit volumes. The Eastern Dragon's movement collider does not cover its animated body, so melee targets are now represented by capsules following the loaded rig's spine, neck, head, and tail bones. F8 diagnostics report the equipped weapon, active window, blade sweep, candidate target/collider, filtering result, and submitted damage/health delta.
+
+The live transform trace also found the sword blade pose detached from the Knight after a player relocation: the hand was near `(2.42, 1.03, -15.03)`, while the blade was near `(-1.84, -5.64, 0.02)`. The grip calculation evaluated skinned hand vertices after generic world-matrix updates, which did not refresh the `SkinnedMesh` attached-bind inverse matrix. The resulting palm center was in a mismatched coordinate space and could place the weapon outside the hand. `src/player/WeaponMount.ts` now updates each skinned mesh's world matrix before skinning its vertices, keeping grip placement and the weapon sweep in the same current transform space.
+
+### Files changed
+
+- `src/creatures/Creature.ts` — animated Eastern Dragon body hit capsules.
+- `src/game/Game.ts` — continuous blade-sweep checks, boss body-region filtering, and F8 melee diagnostics.
+- `src/player/WeaponMount.ts` — refreshes the skinned mesh bind transform before resolving the palm center.
+- `README.md` — root cause, implementation, and verification notes.
+
+### Verification and limitations
+
+- `npm run build` passes. Vite reports its existing large-chunk warning; `package.json` has no separate test script.
+- Headless Chromium with SwiftShader loaded the real Floor 1 Eastern Dragon encounter. Before the grip-transform correction, F8 reported that the swept blade did not intersect any dragon target volume. A health decrease observed in that run was companion damage, not a verified Knight hit.
+- After the correction, the browser trace placed the Buster Sword hilt about 0.02 m from the animated hand and kept its mount at a small hand-local offset. The attack diagnostic remained at “Waiting for active hit window,” however, and dragon health stayed at 480; successful Knight damage is not confirmed. Buster Sword hit registration, axe, side/rear approaches, repeated swings, and Mage spell damage therefore remain unverified for this change.
+- No gameplay screenshots are included as successful-hit evidence because none yet demonstrate a confirmed Knight hit. Physical-device testing was not performed.
+- The development-only browser test hook was removed. No deployment was made.

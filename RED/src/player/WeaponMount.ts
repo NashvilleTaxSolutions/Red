@@ -51,6 +51,7 @@ export function getWeaponGripPlacement(
     const skinIndices = object.geometry.getAttribute('skinIndex');
     const skinWeights = object.geometry.getAttribute('skinWeight');
     if (!skinIndices || !skinWeights) return;
+    object.updateMatrixWorld(true);
     object.skeleton.update();
     const point = new THREE.Vector3();
     for (let vertex = 0; vertex < positions.count; vertex++) {
