@@ -6,6 +6,7 @@ export interface WeaponMount {
   gripToTip: THREE.Vector3;
   bladeHilt: THREE.Vector3;
   bladeTip: THREE.Vector3;
+  worldScale: number;
 }
 
 export function getWeaponGripPlacement(
@@ -14,11 +15,14 @@ export function getWeaponGripPlacement(
   attachment: WeaponAttachmentConfig,
 ): { direction: THREE.Vector3; position: THREE.Vector3 } {
   const isHandBone = socket.name === 'hand_R' || socket.name === 'RightHand';
-  if (attachment.socketName !== 'hand_R' || !isHandBone || !(socket instanceof THREE.Bone)) {
+  if (attachment.socketName !== 'hand_R') {
     return {
       direction: new THREE.Vector3(0, -1, 0),
       position: new THREE.Vector3(),
     };
+  }
+  if (!isHandBone || !(socket instanceof THREE.Bone)) {
+    throw new Error(`Weapon attachment requires an animated hand bone; received "${socket.name}".`);
   }
 
   rig.updateWorldMatrix(true, true);
@@ -143,18 +147,37 @@ export function createWeaponMount(
   const tipPoint = centerlineOrigin.clone().addScaledVector(axis, tipProjection);
   const bladeHilt = scene.worldToLocal(hiltPoint);
   const bladeTip = scene.worldToLocal(tipPoint);
-  const mountPointInScene = scene.worldToLocal(mountPoint);
-  scene.updateMatrix();
-  const mountPointInParent = mountPointInScene.applyMatrix4(scene.matrix);
+  const parentWorldMatrix = scene.parent?.matrixWorld ?? new THREE.Matrix4();
+  const parentWorldInverse = parentWorldMatrix.clone().invert();
+  const mountPointInParent = mountPoint.clone().applyMatrix4(parentWorldInverse);
+  const gripToTip = axis.clone().transformDirection(parentWorldInverse);
   const assetOffset = new THREE.Group();
   assetOffset.position.copy(mountPointInParent).negate();
   assetOffset.add(scene);
 
-  const gripToTip = axis.clone().multiplyScalar(gripAtMaximum ? -1 : 1);
+  gripToTip.multiplyScalar(gripAtMaximum ? -1 : 1);
   const handDown = new THREE.Vector3(0, -1, 0);
   const root = new THREE.Group();
   root.quaternion.setFromUnitVectors(gripToTip, handDown);
-  root.scale.setScalar((attachment.targetHeight * scaleMultiplier) / length);
+  const worldScale = (attachment.targetHeight * scaleMultiplier) / length;
+  root.scale.setScalar(worldScale);
   root.add(assetOffset);
-  return { root, gripToTip, bladeHilt, bladeTip };
+  return { root, gripToTip, bladeHilt, bladeTip, worldScale };
+}
+
+export function attachWeaponMount(mount: WeaponMount, socket: THREE.Object3D): void {
+  socket.updateWorldMatrix(true, false);
+  const inheritedScale = socket.getWorldScale(new THREE.Vector3());
+  if (![inheritedScale.x, inheritedScale.y, inheritedScale.z].every(
+    (scale) => Number.isFinite(scale) && Math.abs(scale) > 1e-8,
+  )) {
+    throw new Error(`Weapon socket "${socket.name}" has an invalid world scale.`);
+  }
+
+  mount.root.scale.set(
+    mount.worldScale / Math.abs(inheritedScale.x),
+    mount.worldScale / Math.abs(inheritedScale.y),
+    mount.worldScale / Math.abs(inheritedScale.z),
+  );
+  socket.add(mount.root);
 }

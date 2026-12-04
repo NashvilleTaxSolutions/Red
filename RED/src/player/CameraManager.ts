@@ -38,10 +38,11 @@ export class CameraManager {
     sensitivity = 0.003,
     eyeHeight = 1.48,
     targetHeight = 1.05,
+    setPlayerFacing = true,
   ): void {
     this.yaw -= lookX * sensitivity;
     this.pitch = THREE.MathUtils.clamp(this.pitch - lookY * sensitivity, -1.15, 0.65);
-    player.rotation.y = this.yaw + Math.PI;
+    if (setPlayerFacing) player.rotation.y = this.yaw + Math.PI;
     const impact = this.getImpactOffset(delta);
     player.visible = this.mode !== 'first-person';
     const height = this.mode === 'first-person' ? eyeHeight : targetHeight;

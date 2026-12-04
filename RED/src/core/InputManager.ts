@@ -155,8 +155,12 @@ export class InputManager {
   }
 
   move(): { x: number; y: number } {
-    const x = Number(this.isDown('KeyD')) - Number(this.isDown('KeyA')) + this.touchMoveX;
-    const y = Number(this.isDown('KeyS')) - Number(this.isDown('KeyW')) + this.touchMoveY;
+    const x = Number(this.isDown('KeyD') || this.isDown('ArrowRight'))
+      - Number(this.isDown('KeyA') || this.isDown('ArrowLeft'))
+      + this.touchMoveX;
+    const y = Number(this.isDown('KeyS') || this.isDown('ArrowDown'))
+      - Number(this.isDown('KeyW') || this.isDown('ArrowUp'))
+      + this.touchMoveY;
     const length = Math.hypot(x, y);
     return length > 1 ? { x: x / length, y: y / length } : { x, y };
   }

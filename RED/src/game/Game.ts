@@ -30,7 +30,12 @@ import {
   getWeaponDamageMultiplier,
   getWeaponReachMultiplier,
 } from '../player/WeaponConfig';
-import { createWeaponMount, filterWeaponVariant } from '../player/WeaponMount';
+import {
+  attachWeaponMount,
+  createWeaponMount,
+  filterWeaponVariant,
+  getWeaponGripPlacement,
+} from '../player/WeaponMount';
 import { World, type WorldPortal } from '../world/World';
 import { UI } from '../ui/UI';
 import {
@@ -126,7 +131,6 @@ export class Game {
   private savedCharacter: CharacterData | null = null;
   private playing = false;
   private disposed = false;
-  private autoRun = true;
   private transitionInProgress = false;
   private activePortal: WorldPortal | null = null;
   private lastFrame = 0;
@@ -207,7 +211,6 @@ export class Game {
       setGraphicsQuality: (quality) => this.setGraphicsQuality(quality),
       setBlocking: (blocked) => { this.blockTouch = blocked; },
       setSprinting: (sprinting) => { this.sprintTouch = sprinting; },
-      setAutoRun: (enabled) => { this.autoRun = enabled; },
     });
     this.canvas.addEventListener('pointerdown', this.onCanvasPointerDown);
     this.canvas.addEventListener('contextmenu', this.onCanvasContextMenu);
@@ -386,7 +389,13 @@ export class Game {
         return;
       }
       const mount = createWeaponMount(loaded.scene, config.attachment);
-      socket.add(mount.root);
+      if (socket instanceof THREE.Bone
+        && (socket.name === 'hand_R' || socket.name === 'RightHand')) {
+        const placement = getWeaponGripPlacement(this.menuPreview.model, socket, config.attachment);
+        mount.root.quaternion.setFromUnitVectors(mount.gripToTip, placement.direction);
+        mount.root.position.copy(placement.position);
+      }
+      attachWeaponMount(mount, socket);
       this.menuPreviewWeapon = { loaded, root: mount.root };
     } catch (error) {
       console.error(`Could not load character preview weapon "${path}".`, error);
@@ -442,12 +451,9 @@ export class Game {
 
     const movementPaused = this.ui.isPanelOpen || this.respawnTimer > 0 || player.health <= 0;
     const playerInput = this.input.move();
-    const autoRunning = this.autoRun && !movementPaused && !this.eruption;
     const movement = movementPaused
       ? { x: 0, y: 0 }
-      : autoRunning
-        ? { x: playerInput.x, y: -1 }
-        : playerInput;
+      : playerInput;
     const movementLength = Math.hypot(movement.x, movement.y);
     if (movementLength > 1) {
       movement.x /= movementLength;
@@ -471,7 +477,6 @@ export class Game {
       sprinting,
       !movementPaused && this.input.jumpPressed,
       look,
-      autoRunning,
     );
     this.input.jumpPressed = false;
     if (this.input.castPressed) this.beginArcaneCast(player);
@@ -1108,6 +1113,8 @@ export class Game {
   private updateCombatDebug(player: Player): void {
     if (!this.combatDebugVisible || !this.combatDebugPanel) return;
     const movement = player.movementDiagnostics;
+    const weapon = player.weaponDiagnostics;
+    const weaponLoad = player.weaponLoadDiagnostics;
     const attack = this.pendingAttack;
     const active = Boolean(
       attack
@@ -1197,6 +1204,14 @@ export class Game {
       `Stamina: ${player.stamina.toFixed(1)}`,
       `Registered hits: ${this.lastRegisteredHitCount}`,
       `Weapon sweep: ${player.weaponBladePose() ? 'hand_R blade ready' : 'waiting for equipped weapon'}`,
+      `Weapon load: requested ${weaponLoad.requestedWeapon} · equipped ${weaponLoad.equippedWeapon ?? 'none'} · socket ${weaponLoad.socketName} (${weaponLoad.socketType})`,
+      `Weapon render: ${weapon ? `${weapon.name} · ${weapon.visible ? 'visible' : 'HIDDEN'} · ${weapon.visibleMeshCount}/${weapon.meshCount} meshes · valid geometry ${weapon.hasValidGeometry}` : 'none'}`,
+      ...(weapon ? [
+        `Weapon hand ${weapon.socketName} @ (${weapon.handPosition.x.toFixed(3)}, ${weapon.handPosition.y.toFixed(3)}, ${weapon.handPosition.z.toFixed(3)})`,
+        `Weapon grip @ (${weapon.gripPosition.x.toFixed(3)}, ${weapon.gripPosition.y.toFixed(3)}, ${weapon.gripPosition.z.toFixed(3)}) · hilt @ (${weapon.hiltPosition.x.toFixed(3)}, ${weapon.hiltPosition.y.toFixed(3)}, ${weapon.hiltPosition.z.toFixed(3)}) · tip @ (${weapon.tipPosition.x.toFixed(3)}, ${weapon.tipPosition.y.toFixed(3)}, ${weapon.tipPosition.z.toFixed(3)})`,
+        `Weapon bounds @ (${weapon.boundsCenter.x.toFixed(3)}, ${weapon.boundsCenter.y.toFixed(3)}, ${weapon.boundsCenter.z.toFixed(3)}) · size (${weapon.boundsSize.x.toFixed(3)}, ${weapon.boundsSize.y.toFixed(3)}, ${weapon.boundsSize.z.toFixed(3)}) · center gap ${weapon.centerDistance.toFixed(3)}m`,
+        `Weapon world scale: (${weapon.worldScale.x.toFixed(3)}, ${weapon.worldScale.y.toFixed(3)}, ${weapon.worldScale.z.toFixed(3)})`,
+      ] : []),
     ].join('\n');
   }
 

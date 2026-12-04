@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import type { AssetManager, LoadedModel } from '../core/AssetManager';
 import type { CharacterRig } from './CharacterRig';
-import { alignRetargetedBoneToBindPose } from './AnimationRetarget';
 import type { DodgeAnimationState, DodgeDirection } from '../player/DodgeConfig';
 
 export type ActorAnimationState =
@@ -198,10 +197,7 @@ export class GLTFCharacterRig implements CharacterRig {
       throw new Error(`Root-motion correction references missing clips: ${missingRootMotionClips.join(', ')}.`);
     }
     this.animationByName = new Map<string, THREE.AnimationClip>();
-    const handLeft = this.bones.get('hand_L');
-    const preparedAdditionalClips = additionalClips.map((clip) =>
-      handLeft ? alignRetargetedBoneToBindPose(clip, 'hand_L', handLeft.quaternion) : clip);
-    for (const clip of [...loaded.animations, ...preparedAdditionalClips]) {
+    for (const clip of [...loaded.animations, ...additionalClips]) {
       if (this.animationByName.has(clip.name)) {
         throw new Error(`Duplicate character animation clip name "${clip.name}".`);
       }
@@ -291,7 +287,7 @@ export class GLTFCharacterRig implements CharacterRig {
     this.locomotionState = movement > 0.01
       ? sprinting
         ? this.sprintTransitionRemaining > 0 ? 'run' : 'sprint'
-        : 'walk'
+        : 'run'
       : 'idle';
 
     const dodgeAnimationState: DodgeAnimationState | null = dodgeDirection === 'forward'

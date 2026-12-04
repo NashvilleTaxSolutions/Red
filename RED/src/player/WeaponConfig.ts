@@ -408,7 +408,7 @@ export const EQUIPPABLE_WEAPONS: Readonly<Record<string, WeaponAssetConfig>> = {
     animationStyle: 'greatsword',
     attachment: {
       socketName: 'hand_R',
-      targetHeight: 1.8,
+      targetHeight: 1.1,
       gripEnd: 'max',
       lengthAxis: 'z',
       lengthDirection: [0, -1, 1],

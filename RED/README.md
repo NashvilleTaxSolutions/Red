@@ -79,7 +79,7 @@ Additional browser checks verified:
 
 Physical touch hardware and a real mobile GPU/browser were not available. Uneven-terrain and obstacle-clipping behavior may need a final physical-device pass. No commit, push, or deployment was made for this fix.
 
-## Knight weapon grip, auto-run, and portal transitions
+## Knight weapon grip, movement, and portal transitions
 
 ### Root causes and implementation
 
@@ -87,18 +87,18 @@ The Knight GLB has an animated `hand_R` bone in the `clavicle_R` → `upperarm_R
 
 `src/player/WeaponMount.ts` now measures each weapon along its configured source axis, derives its grip-to-tip vector from mesh geometry, and exposes a shared placement helper. The helper resolves the palm center from vertices weighted to the actual hand bone and expresses the placement in that bone's local space. `src/player/Player.ts` mounts the weapon to the loaded animated bone and recalculates placement when the procedural rig is replaced by the imported rig. `src/player/WeaponConfig.ts` contains the per-weapon grip end, axis, offset, and scale settings. Mage staff placement continues through its existing `ElfWeaponSocket` path. The browser animation preview uses the same helper as gameplay.
 
-Auto-run is enabled by default and composes forward movement with the existing keyboard or joystick steering vector. It uses the character's configured run speed without draining stamina. Opening a game panel, death/respawn, eruption, or a floor transition pauses normal movement. The auto-run setting is persisted with the existing mobile-control settings under `red-mobile-controls-v1`.
+Movement is run-on-input: the Knight and Mage stand still with no keyboard or joystick input, and run in the requested camera-relative direction while input is held. WASD and arrow keys share the same smoothed movement path, the joystick releases to a zero vector, and no setting re-enables automatic forward movement. Opening a game panel, death/respawn, or a floor transition pauses normal movement.
 
 Portals now activate when the player enters the existing world-space trigger volume; interaction remains available for other objects. A per-entry guard prevents repeated activation, locked floors retain their boss requirement and explain why they are sealed, and the existing short transition fade is used before changing floors. The physical staircase progression code was not changed.
 
 ### Files changed
 
 - `src/player/WeaponMount.ts` — geometry-derived grip axis and shared hand/palm placement.
-- `src/player/Player.ts` — applies the grip placement to the current animated rig and adds the auto-run locomotion mode.
+- `src/player/Player.ts` — applies the grip placement to the current animated rig, uses run-on-input locomotion, and stages replacement weapon models before clearing the previous mount.
 - `src/player/WeaponConfig.ts` — correct Broadsword grip end and Buster Sword diagonal axis, plus per-weapon grip data.
 - `src/animation-preview.ts` — uses the gameplay grip helper for the imported Knight and Broadsword.
-- `src/game/Game.ts` — auto-run input composition and automatic portal entry/locking.
-- `src/ui/UI.ts` — persisted auto-run setting and portal transition overlay.
+- `src/game/Game.ts` — run-on-input movement gating and automatic portal entry/locking.
+- `src/ui/UI.ts` — mobile input and portal transition overlay.
 - `src/styles.css` — portal fade styling.
 - `docs/evidence/knight-weapon-*.png` — front, side, and rear browser captures.
 - `README.md` — implementation and verification notes.
@@ -112,9 +112,8 @@ Portals now activate when the player enters the existing world-space trigger vol
   ![Knight holding the Broadsword, side view](docs/evidence/knight-weapon-side.png)
   ![Knight holding the Broadsword, rear view](docs/evidence/knight-weapon-rear.png)
 
-- Headless Chromium gameplay checks at 960 × 540 and 1280 × 720 confirmed default auto-run input `(0, -1)`, `Run` locomotion, and 2.90 m/s reported controller velocity. Keyboard steering changed the input to `(-0.707, -0.707)`.
-- Touch emulation at 844 × 390 confirmed the joystick steers while auto-run supplies forward input; releasing it returned input to `(0, -1)`.
-- The auto-run setting was checked as enabled by default, disabled in Settings, and remained disabled after browser reload and Continue. Opening Settings paused movement.
+- Headless Chromium gameplay checks at 960 × 540 and 1280 × 720 confirmed zero input produces `Idle` and keyboard or joystick input produces `Run`. Releasing input returns the character to deceleration and then `Idle`.
+- Touch emulation at 844 × 390 confirmed joystick steering and attack/button multitouch; releasing the joystick returned movement input to `(0, 0)`.
 - Runtime controls dispatched block, dodge, light attack, and heavy attack. Runtime equipment checks mounted both the Buster Sword and Amber Crescent Axe to `hand_R`; the Mage Crystal Staff remained available and spell casting consumed the expected 22 mana.
 - Portal integration was exercised in the running browser by placing the player at the actual portal coordinates through a temporary test-only browser hook and calling the game's entry-volume handler. The locked Ashen Sanctuary displayed its boss-lock explanation without transitioning; entering the unlocked Floor 1 portal showed the fade, transitioned to Floor 1 once, and settled with no active transition.
 - No browser page errors were reported during these checks.

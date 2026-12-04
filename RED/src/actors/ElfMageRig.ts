@@ -102,7 +102,7 @@ export class ElfMageRig implements CharacterRig {
     if (this.disposed) return;
     this.time += delta;
     this.movementBlend = THREE.MathUtils.damp(this.movementBlend, Math.min(1, movement), 9, delta);
-    this.sprintBlend = THREE.MathUtils.damp(this.sprintBlend, sprinting ? 1 : 0, 8, delta);
+    this.sprintBlend = THREE.MathUtils.damp(this.sprintBlend, movement > 0.01 || sprinting ? 1 : 0, 8, delta);
     this.jumpBlend = THREE.MathUtils.damp(this.jumpBlend, jumping ? 1 : 0, 12, delta);
     this.dodgeBlend = THREE.MathUtils.damp(this.dodgeBlend, dodging ? 1 : 0, 18, delta);
     this.castBlend = THREE.MathUtils.damp(this.castBlend, casting ? 1 : 0, 15, delta);

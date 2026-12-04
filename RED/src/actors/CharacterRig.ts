@@ -519,7 +519,7 @@ export function createCharacterRig(race: Race): CharacterRig {
       attackTime = Math.max(0, attackTime - delta);
       damageTime = Math.max(0, damageTime - delta);
       movementBlend = THREE.MathUtils.damp(movementBlend, Math.min(1, movement), 9, delta);
-      sprintBlend = THREE.MathUtils.damp(sprintBlend, sprinting ? 1 : 0, 8, delta);
+      sprintBlend = THREE.MathUtils.damp(sprintBlend, movement > 0.01 || sprinting ? 1 : 0, 8, delta);
       blockBlend = THREE.MathUtils.damp(blockBlend, blocking ? 1 : 0, 12, delta);
       jumpBlend = THREE.MathUtils.damp(jumpBlend, jumping ? 1 : 0, 9, delta);
       const gait = elapsed * THREE.MathUtils.lerp(8, 12, sprintBlend);

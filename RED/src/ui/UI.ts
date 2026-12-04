@@ -37,7 +37,6 @@ export interface UIActions {
   setGraphicsQuality: (quality: GraphicsQuality) => void;
   setBlocking: (blocked: boolean) => void;
   setSprinting: (sprinting: boolean) => void;
-  setAutoRun: (enabled: boolean) => void;
 }
 
 type GamePanelName = 'inventory' | 'equipment' | 'character' | 'companion' | 'quests' | 'map' | 'settings';
@@ -88,7 +87,6 @@ interface MobileControlSettings {
   opacity: number;
   leftHanded: boolean;
   labels: boolean;
-  autoRun: boolean;
 }
 
 interface MobileAction {
@@ -106,7 +104,6 @@ const DEFAULT_MOBILE_CONTROLS: MobileControlSettings = {
   opacity: 0.88,
   leftHanded: false,
   labels: true,
-  autoRun: true,
 };
 
 function loadMobileControlSettings(): MobileControlSettings {
@@ -121,7 +118,6 @@ function loadMobileControlSettings(): MobileControlSettings {
       opacity: typeof value.opacity === 'number' ? Math.min(1, Math.max(0.35, value.opacity)) : DEFAULT_MOBILE_CONTROLS.opacity,
       leftHanded: value.leftHanded === true,
       labels: value.labels !== false,
-      autoRun: value.autoRun !== false,
     };
   } catch {
     return { ...DEFAULT_MOBILE_CONTROLS };
@@ -163,11 +159,15 @@ export class UI {
   private readonly heldPointers = new Map<number, 'block' | 'sprint'>();
   private readonly activeButtonPointers = new Map<number, HTMLButtonElement>();
   private readonly buttons = new Map<string, HTMLButtonElement[]>();
+  private suppressedTouchActionClick: { button: HTMLButtonElement; expiresAt: number } | null = null;
   private readonly onRootClick = (event: MouseEvent): void => this.handleClick(event);
   private readonly onRootChange = (event: Event): void => this.handleChange(event);
   private readonly onRootInput = (event: Event): void => this.handleChange(event);
   private readonly onRootPointerDown = (event: PointerEvent): void => this.handlePointerDown(event);
-  private readonly onGlobalPointerEnd = (event: PointerEvent): void => this.releaseHeldPointer(event.pointerId);
+  private readonly onGlobalPointerEnd = (event: PointerEvent): void => this.releaseHeldPointer(
+    event.pointerId,
+    event.type === 'pointerup' ? event : undefined,
+  );
   private readonly onGlobalBlur = (): void => this.releaseHeldControls();
   private readonly onOrientationChange = (): void => {
     this.releaseHeldControls();
@@ -222,7 +222,6 @@ export class UI {
     window.addEventListener('orientationchange', this.onOrientationChange);
     window.visualViewport?.addEventListener('resize', this.applyMobileControlSettings);
     window.addEventListener('keydown', this.onGlobalKeyDown);
-    this.actions.setAutoRun(this.mobileControlSettings.autoRun);
   }
 
   get isPanelOpen(): boolean {
@@ -435,6 +434,20 @@ export class UI {
 
   private handleClick(event: Event): void {
     const target = event.target as HTMLElement;
+    const mobileButton = target.closest<HTMLButtonElement>('#touch-action-cluster button');
+    const suppressedClick = this.suppressedTouchActionClick;
+    if (suppressedClick && performance.now() >= suppressedClick.expiresAt) {
+      this.suppressedTouchActionClick = null;
+    } else if (
+      mobileButton
+      && suppressedClick?.button === mobileButton
+      && event.isTrusted
+      && ((event instanceof PointerEvent && event.pointerType === 'touch')
+        || (event instanceof MouseEvent && event.detail > 0))
+    ) {
+      event.preventDefault();
+      return;
+    }
     const panelTab = target.closest<HTMLButtonElement>('[data-panel-select]');
     if (panelTab) {
       this.openPanel(panelTab.dataset.panelSelect as GamePanelName);
@@ -559,9 +572,8 @@ export class UI {
     const target = event.target;
     if (target instanceof HTMLInputElement && target.dataset.mobileSetting) {
       const setting = target.dataset.mobileSetting as keyof MobileControlSettings;
-      if (setting === 'leftHanded' || setting === 'labels' || setting === 'autoRun') {
+      if (setting === 'leftHanded' || setting === 'labels') {
         this.mobileControlSettings[setting] = target.checked;
-        if (setting === 'autoRun') this.actions.setAutoRun(target.checked);
       } else {
         const value = Number(target.value);
         if (!Number.isFinite(value)) return;
@@ -586,6 +598,7 @@ export class UI {
     const target = event.target as HTMLElement;
     const button = target.closest<HTMLButtonElement>('#touch-action-cluster button');
     if (button) {
+      if (this.suppressedTouchActionClick?.button === button) this.suppressedTouchActionClick = null;
       button.classList.add('is-pressed');
       try {
         button.setPointerCapture(event.pointerId);
@@ -606,11 +619,28 @@ export class UI {
     }
   }
 
-  private releaseHeldPointer(pointerId: number): void {
+  private releaseHeldPointer(pointerId: number, event?: PointerEvent): void {
     const button = this.activeButtonPointers.get(pointerId);
     if (button) {
       this.activeButtonPointers.delete(pointerId);
       if (![...this.activeButtonPointers.values()].includes(button)) button.classList.remove('is-pressed');
+      const bounds = button.getBoundingClientRect();
+      const releasedInside = event
+        && event.clientX >= bounds.left
+        && event.clientX <= bounds.right
+        && event.clientY >= bounds.top
+        && event.clientY <= bounds.bottom;
+      if (
+        event?.pointerType === 'touch'
+        && releasedInside
+        && button.isConnected
+        && !button.disabled
+        && button.dataset.action !== 'block'
+        && button.dataset.action !== 'sprint'
+      ) {
+        this.suppressedTouchActionClick = { button, expiresAt: performance.now() + 1000 };
+        button.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      }
     }
     const action = this.heldPointers.get(pointerId);
     if (!action) return;
@@ -1130,7 +1160,6 @@ export class UI {
           <div class="mobile-setting"><label for="mobile-joystick-size"><span>JOYSTICK SIZE</span><output id="mobile-joystick-size-value">${this.mobileControlSettings.joystickSize}px</output></label><input id="mobile-joystick-size" type="range" min="84" max="152" step="4" value="${this.mobileControlSettings.joystickSize}" data-mobile-setting="joystickSize"></div>
           <div class="mobile-setting"><label for="mobile-button-size"><span>BUTTON SIZE</span><output id="mobile-button-size-value">${this.mobileControlSettings.buttonSize}px</output></label><input id="mobile-button-size" type="range" min="44" max="76" step="4" value="${this.mobileControlSettings.buttonSize}" data-mobile-setting="buttonSize"></div>
           <div class="mobile-setting"><label for="mobile-control-opacity"><span>CONTROL OPACITY</span><output id="mobile-control-opacity-value">${Math.round(this.mobileControlSettings.opacity * 100)}%</output></label><input id="mobile-control-opacity" type="range" min="35" max="100" step="5" value="${Math.round(this.mobileControlSettings.opacity * 100)}" data-mobile-setting="opacity"></div>
-          <label class="mobile-toggle"><span>AUTO-RUN FORWARD</span><input type="checkbox" data-mobile-setting="autoRun" ${this.mobileControlSettings.autoRun ? 'checked' : ''}></label>
           <label class="mobile-toggle"><span>LEFT-HANDED LAYOUT</span><input type="checkbox" data-mobile-setting="leftHanded" ${this.mobileControlSettings.leftHanded ? 'checked' : ''}></label>
           <label class="mobile-toggle"><span>BUTTON LABELS</span><input type="checkbox" data-mobile-setting="labels" ${this.mobileControlSettings.labels ? 'checked' : ''}></label>
           <div><span>CREATURE TEST</span><button type="button" data-action="toggle-tyrannosaurus">${update?.tyrannosaurusTestActive ? 'REMOVE T-REX' : 'PLACE T-REX'}</button></div>
