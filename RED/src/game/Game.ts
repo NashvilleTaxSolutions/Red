@@ -441,16 +441,19 @@ export class Game {
 
   private positionMenuCamera(): void {
     const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    const dwarfPreview = this.menuPreview instanceof GLTFCharacterRig;
+    const dwarfHeight = PLAYER_CHARACTER_ASSETS.Dwarf?.targetHeight ?? 1.4;
+    const dwarfTarget = dwarfHeight * 0.5;
     if (mobile) {
-      this.camera.position.set(0, 3.4, 19);
-      this.camera.lookAt(0, 1.4, 7);
+      this.camera.position.set(0, dwarfPreview ? 2.2 : 3.4, 19);
+      this.camera.lookAt(0, dwarfPreview ? dwarfTarget : 1.4, 7);
       if (this.menuPreview) {
         this.menuPreview.model.position.set(0, this.world.getSurfaceHeight(0, 7), 7);
       }
       return;
     }
-    this.camera.position.set(0, 3.8, 20);
-    this.camera.lookAt(0, 1.4, 5);
+    this.camera.position.set(0, dwarfPreview ? 2.8 : 3.8, 20);
+    this.camera.lookAt(0, dwarfPreview ? dwarfTarget : 1.4, 5);
     if (this.menuPreview) {
       this.menuPreview.model.position.set(4.2, this.world.getSurfaceHeight(4.2, 8), 8);
     }

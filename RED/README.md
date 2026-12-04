@@ -163,3 +163,21 @@ The Elf GLB has no authored animation clips; its existing `ElfMageRig` pose syst
 - The GLB metadata was inspected directly: Dwarf contains `walk` and `run` only, with animated `Hips.position`; Elf contains no authored clips.
 - `npm run build` passes. No dedicated test script exists. Per request, no extensive browser automation or screenshots were run.
 - The Dwarf asset has no idle or attack clip. Idle remains its imported bind pose; a true axe attack animation cannot be connected without an existing attack clip, which this task forbids inventing or replacing.
+
+## Dwarf camera framing
+
+The shipped Dwarf GLB reports a 1.4 m height; its mesh bottom is at the model origin, and `GLTFCharacterRig` already normalizes that bound to the same 1.4 m height as the Dwarf physics capsule. No extra vertical root offset was needed, and the collider was left unchanged. The framing issue came from using the general third-person camera elevation for the shorter Dwarf and a generic 1.4 m menu-preview target.
+
+The gameplay camera now derives the Dwarf look target and elevation from its configured model height while keeping Human and Elf camera values unchanged. The Dwarf selection preview uses a Dwarf-height target on both mobile and desktop. The Dwarf remains at ground height in both cases.
+
+### Files changed
+
+- `src/player/CameraManager.ts` — supports a character-specific third-person camera elevation.
+- `src/player/Player.ts` — derives Dwarf eye/target/elevation values from the configured 1.4 m model height.
+- `src/game/Game.ts` — frames the imported Dwarf selection preview around its actual height.
+- `README.md` — documents the bounds check and camera adjustment.
+
+### Verification
+
+- Confirmed the Dwarf GLB metadata and mesh bounds: 1.4 m height with the mesh bottom at the model origin; configured model and collider heights are both 1.4 m.
+- `npm run build` passes. No screenshots or extensive browser automation were run, as requested; full-body framing in live gameplay and character selection remains to be confirmed visually.

@@ -1021,10 +1021,15 @@ export class Player {
       this.attackTrail.scale.setScalar(0.82 + progress * 0.48);
       this.firstPersonAttackTrail.scale.setScalar(0.82 + progress * 0.48);
     }
+    const dwarfHeight = PLAYER_CHARACTER_ASSETS.Dwarf?.targetHeight ?? 1.4;
     const raceCameraHeight = {
-      Human: { eye: 1.76, target: 1.05 },
-      Elf: { eye: 1.9, target: 1.15 },
-      Dwarf: { eye: 1.38, target: 0.82 },
+      Human: { eye: 1.76, target: 1.05, thirdPersonHeight: 2.45 },
+      Elf: { eye: 1.9, target: 1.15, thirdPersonHeight: 2.45 },
+      Dwarf: {
+        eye: dwarfHeight * 0.99,
+        target: dwarfHeight * 0.5,
+        thirdPersonHeight: dwarfHeight * 1.1,
+      },
     }[this.character.race];
     const faceCamera = !movingInput && (!this.facingInitialized || Math.abs(look.x) > 0.001);
     this.cameraManager.update(
@@ -1036,6 +1041,7 @@ export class Player {
       raceCameraHeight.eye,
       raceCameraHeight.target,
       faceCamera,
+      raceCameraHeight.thirdPersonHeight,
     );
     this.facingInitialized = true;
     if (!dodging && movingInput && direction.lengthSq() > 0.01) {

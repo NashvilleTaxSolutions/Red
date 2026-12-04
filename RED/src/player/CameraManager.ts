@@ -39,6 +39,7 @@ export class CameraManager {
     eyeHeight = 1.48,
     targetHeight = 1.05,
     setPlayerFacing = true,
+    thirdPersonHeight = 2.45,
   ): void {
     this.yaw -= lookX * sensitivity;
     this.pitch = THREE.MathUtils.clamp(this.pitch - lookY * sensitivity, -1.15, 0.65);
@@ -57,7 +58,7 @@ export class CameraManager {
     const distance = 4.8;
     this.offset.set(
       Math.sin(this.yaw) * Math.cos(this.pitch) * distance,
-      2.45 - Math.sin(this.pitch) * distance,
+      thirdPersonHeight - Math.sin(this.pitch) * distance,
       Math.cos(this.yaw) * Math.cos(this.pitch) * distance,
     );
     this.desiredPosition.copy(this.lookTarget).add(this.offset);
