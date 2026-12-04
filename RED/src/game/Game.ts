@@ -451,6 +451,7 @@ export class Game {
     creatures.update(
       delta,
       position,
+      player.facingYaw,
       (damage, style?: DragonBossStyle, sourcePosition?: THREE.Vector3, heavy = false) => {
         if (player.isInvulnerable) return;
         const blocked = player.consumeBlockImpact();

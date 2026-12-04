@@ -231,6 +231,7 @@ export class Creature {
       damageCompanion?: (damage: number) => void;
       companionPosition?: THREE.Vector3 | null;
       companionTarget?: THREE.Vector3 | null;
+      companionFollowPosition?: THREE.Vector3 | null;
       companionAttack?: () => void;
       bossAttack?: (attack: DragonAttack) => void;
     },
@@ -404,9 +405,16 @@ export class Creature {
             this.attackCooldown = 1.25;
           }
         }
-      } else if (distance > 3.2) {
-        target = playerPosition;
-        speed = 4;
+      } else if (callbacks.companionFollowPosition) {
+        const followDistance = current.distanceTo(callbacks.companionFollowPosition);
+        if (followDistance > 1.25) {
+          target = callbacks.companionFollowPosition;
+          speed = followDistance > 8
+            ? 7
+            : followDistance > 4
+              ? 5
+              : 3;
+        }
       }
     } else if (this.bossConfig && this.phaseTransitionRemaining === 0 && this.damageAnimationRemaining === 0) {
       if (distance < 42) {
@@ -620,6 +628,17 @@ export class Creature {
     }, true);
     this.model.position.set(position.x, this.surfaceHeightAt(position.x, position.z), position.z);
     this.visualRig.model.position.set(0, 0, 0);
+  }
+
+  teleportCompanion(position: THREE.Vector3): void {
+    if (this.kind !== 'wolf' || this.mood !== 'tamed') return;
+    const ground = this.surfaceHeightAt(position.x, position.z);
+    this.body.setTranslation({
+      x: position.x,
+      y: ground + this.groundOffset,
+      z: position.z,
+    }, true);
+    this.model.position.set(position.x, ground, position.z);
   }
 
   dispose(): void {

@@ -276,6 +276,10 @@ export class Player {
       && this.firstPersonImportedWeapon !== null;
   }
 
+  get facingYaw(): number {
+    return this.model.rotation.y;
+  }
+
   get isCasting(): boolean {
     return this.spellCastRemaining > 0;
   }
@@ -550,11 +554,12 @@ export class Player {
   }
 
   async equipWeapon(item: string): Promise<boolean> {
+    const sequence = ++this.weaponLoadSequence;
     const config = getWeaponAssetConfig(item);
     if (!config) {
       if (item !== 'Worn sword' || this.character.characterClass !== 'knight') return false;
-      this.weaponLoadSequence++;
       this.clearEquippedWeaponModels();
+      this.equippedWeaponName = null;
       this.equippedWeaponName = item;
       return true;
     }
@@ -562,8 +567,9 @@ export class Player {
       || (this.character.characterClass === 'mage' && this.character.race !== 'Elf')) return false;
     if (!this.assets) return false;
     if (item === this.equippedWeaponName) return true;
+    this.clearEquippedWeaponModels();
+    this.equippedWeaponName = null;
 
-    const sequence = ++this.weaponLoadSequence;
     const response = await fetch(this.assets.resolveAssetUrl(config.path), { method: 'HEAD' });
     if (!response.ok) {
       throw new Error(`Could not load weapon "${item}": HTTP ${response.status}.`);
@@ -653,14 +659,27 @@ export class Player {
   }
 
   private resolveWeaponSocket(rig: THREE.Object3D, socketName: string): THREE.Object3D {
-    const heritageSocketName = this.character.race === 'Dwarf'
-      ? PLAYER_CHARACTER_ASSETS.Dwarf?.weaponSocketName
-      : undefined;
-    const socket = rig.getObjectByName(socketName)
-      ?? (socketName === 'hand_R'
-        ? rig.getObjectByName(heritageSocketName ?? '') ?? rig.getObjectByName('WeaponSocket')
-        : null);
+    let socket: THREE.Object3D | undefined;
+    if (socketName === 'ElfWeaponSocket') {
+      socket = rig.getObjectByName(socketName);
+    } else if (socketName === 'hand_R') {
+      if (this.character.race === 'Dwarf') {
+        socket = rig.getObjectByName(PLAYER_CHARACTER_ASSETS.Dwarf?.weaponSocketName ?? 'RightHand');
+      } else {
+        socket = rig.getObjectByName('hand_R') ?? rig.getObjectByName('WeaponSocket');
+      }
+    } else {
+      socket = rig.getObjectByName(socketName);
+    }
     if (!socket) throw new Error(`Could not attach the equipped weapon: "${socketName}" was not found.`);
+    if (socketName === 'hand_R'
+      && socket.name === 'hand_R'
+      && !(socket instanceof THREE.Bone)) {
+      throw new Error(`The selected Knight weapon socket "${socketName}" is not an animated bone.`);
+    }
+    if (this.character.race === 'Dwarf' && socketName === 'hand_R' && !(socket instanceof THREE.Bone)) {
+      throw new Error('The selected Dwarf weapon socket "RightHand" is not an animated bone.');
+    }
     return socket;
   }
 
@@ -696,6 +715,15 @@ export class Player {
     const right = new THREE.Vector3(Math.cos(cameraYaw), 0, -Math.sin(cameraYaw));
     const direction = forward.multiplyScalar(-move.y).add(right.multiplyScalar(move.x));
     if (direction.lengthSq() > 0) direction.normalize();
+    const dodging = this.isDodging;
+    if (!dodging && direction.lengthSq() > 0.01) {
+      const desiredYaw = Math.atan2(direction.x, direction.z);
+      const yawDelta = Math.atan2(
+        Math.sin(desiredYaw - this.model.rotation.y),
+        Math.cos(desiredYaw - this.model.rotation.y),
+      );
+      this.model.rotation.y += yawDelta * (1 - Math.exp(-10 * delta));
+    }
 
     const wantsSprint = sprinting && (move.y !== 0 || move.x !== 0) && this.dodgeRemaining <= 0;
     const canSprint = wantsSprint && this.stamina > 0;
@@ -703,7 +731,6 @@ export class Player {
     const speed = (canSprint
       ? movementConfig?.runSpeed ?? 7.5
       : movementConfig?.walkSpeed ?? 4.5) * this.movementMultiplier;
-    const dodging = this.isDodging;
     let dodgeStep = 0;
     if (dodging) {
       const previousProgress = this.dodgeElapsed / this.dodgeDuration;

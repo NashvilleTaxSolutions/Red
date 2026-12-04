@@ -47,12 +47,12 @@ export function createWeaponMount(
   scene.position.copy(center).negate();
   scene.position[axis] = -gripCoordinate;
 
-  const sourceDirection = new THREE.Vector3();
-  sourceDirection[axis] = gripAtMaximum ? -1 : 1;
+  const gripToTip = new THREE.Vector3();
+  gripToTip[axis] = gripAtMaximum ? -1 : 1;
+  const handDown = new THREE.Vector3(0, -1, 0);
   const root = new THREE.Group();
-  root.quaternion.setFromUnitVectors(sourceDirection, new THREE.Vector3(0, 1, 0));
+  root.quaternion.setFromUnitVectors(gripToTip, handDown);
   root.scale.setScalar((attachment.targetHeight * scaleMultiplier) / length);
-  root.position.y = attachment.gripOffset;
   root.add(scene);
   return { root, bladeHilt, bladeTip };
 }

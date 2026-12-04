@@ -82,6 +82,7 @@ export class CreatureSystem {
   update(
     delta: number,
     playerPosition: THREE.Vector3,
+    playerYaw = 0,
     damagePlayer: (
       damage: number,
       style?: DragonBossStyle,
@@ -106,6 +107,19 @@ export class CreatureSystem {
           - b.model.position.distanceTo(companion.model.position);
       })[0] ?? null
       : null;
+    const forward = new THREE.Vector3(-Math.sin(playerYaw), 0, -Math.cos(playerYaw));
+    const right = new THREE.Vector3(Math.cos(playerYaw), 0, -Math.sin(playerYaw));
+    const companionFollowPosition = companion
+      ? playerPosition.clone()
+        .addScaledVector(forward, -2.1)
+        .addScaledVector(right, 1.15)
+      : null;
+    if (companionFollowPosition) {
+      companionFollowPosition.y = this.surfaceHeightAt(
+        companionFollowPosition.x,
+        companionFollowPosition.z,
+      );
+    }
     for (const creature of this.creatures) {
       creature.update(delta, playerPosition, {
         damagePlayer: (damage, style, sourcePosition, heavy) =>
@@ -117,6 +131,7 @@ export class CreatureSystem {
         },
         companionPosition: this.companion?.mood === 'dead' ? null : this.companion?.model.position,
         companionTarget: creature === companion ? companionTarget?.model.position ?? null : null,
+        companionFollowPosition: creature === companion ? companionFollowPosition : null,
         companionAttack: creature === companion && companionTarget
           ? () => companionTarget.takeDamage(8, companionTarget.model.position.clone().sub(creature.model.position))
           : undefined,
@@ -138,18 +153,16 @@ export class CreatureSystem {
           this.companionRecoverRemaining = 0;
         }
       } else {
+        if (distance > 28 && companionFollowPosition) {
+          companion.teleportCompanion(companionFollowPosition);
+        }
         if (companionTarget) {
           const targetDistance = companion.model.position.distanceTo(companionTarget.model.position);
           companion.companionState = targetDistance < 3.2 ? 'Attacking' : 'Alert';
         } else if (distance > 24) {
           companion.companionState = 'Returning';
-          const x = playerPosition.x - 1.4;
-          const z = playerPosition.z + 1.2;
-          companion.body.setTranslation({
-            x,
-            y: companion.groundHeightAt(x, z),
-            z,
-          }, true);
+        } else if (distance > 8) {
+          companion.companionState = 'Returning';
         } else {
           companion.companionState = distance > 3.2 ? 'Following' : 'Exploring';
         }
